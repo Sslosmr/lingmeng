@@ -1,6 +1,6 @@
 # Agent 如何完成一次分镜任务
 
-[返回灵梦首页](../readme.md) · [第一轮改造说明](agentFirstRound.md) · [《深井焰痕》案例](deepWell.md) · [系统架构](architecture.md) · [RAG 评测](ragEvaluation.md)
+[返回灵梦首页](../readme.md) · [跨会话审片](filmReview.md) · [实现细节](agentFirstRound.md) · [《深井焰痕》案例](deepWell.md) · [系统架构](architecture.md) · [RAG 评测](ragEvaluation.md)
 
 > 把灶房这一场拆成 48 秒、九个镜头。核对铜阀和铁风门的位置，统一人物站位，先交分镜方案。
 

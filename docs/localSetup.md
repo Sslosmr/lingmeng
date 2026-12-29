@@ -16,7 +16,7 @@
 
 - 后端使用 **Python 3.11** 和 **uv**。依赖版本见 [pyproject.toml](../pyproject.toml) 与 [uv.lock](../uv.lock)。
 - 数据库使用本机 PostgreSQL，服务端须安装 pgvector。本文采用 PostgreSQL 16 与 pgvector 0.8.7。即使只用 BM25，迁移也会创建 `vector(1024)` 列。
-- 界面使用配套的 **灵梦改造版前端**（仓库名 `lingmengWeb`），其根目录包含 `apps/web`、`apps/server` 与 `packages/nodes`。本机使用 Node.js 24 和 Bun 1.3.14。可检查 `apps/web/vite.config.ts` 是否将 `/api/v2` 转给 8000 端口。仅使用上游原版前端会缺少数据库项目入口。
+- 界面使用配套的 [灵梦改造版前端 lingmengWeb](https://github.com/Sslosmr/lingmengWeb)，其根目录包含 `apps/web`、`apps/server` 与 `packages/nodes`。本机使用 Node.js 24 和 Bun 1.3.14。可检查 `apps/web/vite.config.ts` 是否将 `/api/v2` 转给 8000 端口。仅使用上游原版前端会缺少数据库项目入口。
 - 以下所有后端命令在本仓库根目录执行，前端命令在配套前端根目录执行。两个仓库无需放在固定盘符下。
 
 ### 创建独立数据库
