@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="figureTitle description" lang="zh-CN">
+<title id="figureTitle">灵梦 · 系统架构</title><desc id="description">Vue Flow 画布通过 REST 访问 FastAPI，SSE 推送项目和 Agent 事件。用户、Agent 与 MCP 的画布写入共用 CommandExecutor。LangGraph 检查点及项目数据保存在 PostgreSQL，知识检索使用 BM25 和 pgvector。生成任务与 Outbox 同事务提交，发布器投递到 RabbitMQ，Worker 调用媒体模型，保存文件并回写状态。</desc>
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#151D21"/><stop offset="0.64" stop-color="#10171B"/><stop offset="1" stop-color="#10181D"/></linearGradient>
+<linearGradient id="bronze" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#352A20"/><stop offset="1" stop-color="#241F1C"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182D32"/><stop offset="1" stop-color="#162329"/></linearGradient>
+<pattern id="dots" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.05" fill="#88A6AE" opacity=".11"/></pattern>
+</defs>
+<g id="background">
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="url(#base)" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="146" width="1920" height="934" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.7"/>
+</g>
+<g id="heading">
+<g transform="translate(62 43) scale(.443)"><g transform="translate(0 0) scale(1.24)"><path fill="#D9822B" fill-rule="evenodd" d="M33 13.2 C47.8 19.1 57.2 15.9 73 22.3 C83.1 26.4 88.1 32.5 91.6 39.2 Q92.9 41.9 95.7 39.4 C101.6 34.1 106.2 30.9 112.7 32.7 Q116.5 31.2 121.7 30.8 C111.3 36 109.5 44.8 102.4 53.1 C111.8 57.5 115.7 67.8 119.1 84.3 C113.2 71.6 101.2 67.4 87.2 63.4 C68 75.3 42.5 80.3 25.2 101.9 C20.9 107.3 22.6 108.1 27.1 108.1 H79.5 C85.6 108.1 89.6 103.6 89.6 97.7 V78.3 Q89.6 73.1 97 69.6 V98.3 C97 108.1 89.9 115.3 79.4 115.3 H24.2 C14.3 115.3 6.7 108.2 6.7 97.9 V42.7 C6.7 32.1 14 24.8 24.3 24.8 H49.8 C44.8 21.3 37.4 18.1 33 13.2 Z M24.3 32 C18.2 32 14 36.6 14 42.7 V94.8 Q14 101.6 21.7 97.6 C30.8 93.1 41.3 80.8 54.1 74 C39.4 75.4 26.5 78.3 16.1 84.1 C35.5 68.6 65.6 70.1 74.5 54.8 C63.8 51.2 62.2 40 55.4 32 Z M58.7 25.9 C70.2 31.2 77.2 40.9 80.7 49.1 C79.6 38.9 73.9 30.5 58.7 25.9 Z"/><circle cx="32" cy="46.8" r="9.75" fill="#D9822B"/></g><g transform="translate(184 16) scale(1.03)"><g fill="#F5EFE2"><path d="M11 6.4 H75.2 L80.1 1.9 91.2 9.1 87 12.4 V43.3 L77 46.1 V41.5 H11.7 L9.7 37.4 H77 V26.1 H16.1 L14.1 22 H77 V10.5 H13 Z M44.8 44.2 L58.6 46.4 55.3 49.9 C53.1 75.7 38.5 91.3 2.3 97.6 L1.6 95.1 C31 85.4 44.1 70.1 44.8 44.2 Z M52.3 48.5 C58.5 70.8 76.7 82.3 98.9 85.7 L98.8 87.5 Q92 89.8 89.6 96.4 Q59 86.8 50.8 53.4 Z M21.7 50.9 C26.7 61.6 23.7 72.7 15.7 74.2 C9 75.5 6.6 68.7 12.3 65.2 Q19.2 61.1 19.6 51.2 Z M78.7 49.1 L91.3 56.4 86.3 57.2 Q77.6 63 65.6 67 L64 64.8 Q73.2 58.3 78.7 49.1 Z"/><path transform="translate(112 0)" d="M22.2 1.8 L34.4 4.3 31.1 6.9 V46 L22.2 48.3 Z M2.2 15.7 H34.9 L40 9.4 47.5 16.5 V19.6 H4.1 Z M20.8 17.6 L28.5 19.6 Q19.7 38.6 1.6 48.9 L.45 46.8 Q14.7 33 20.8 17.6 Z M30 23 C39.4 24.1 48 28.3 46.2 34.8 Q44.5 40 39.7 36 Q35.7 29 29.1 24.7 Z M66.9 1.4 L79.4 4.1 76.1 7 V45.9 L66.9 48.1 Z M51.2 15.7 H84.7 L90.4 8.8 99.5 16.9 V19.6 H53 Z M65.4 18.6 L72.6 20 Q63.8 35.6 47.6 42.8 L46.2 41 Q59 31.5 65.4 18.6 Z M75 18.1 Q83.3 32 100.1 36 L99.9 37.9 Q94.4 39.3 91.7 45.5 Q78.6 37.5 73.4 19.1 Z M38.5 44 L50.6 48.1 47.1 49.7 42.1 55.1 H71.5 L77.7 50.3 88.5 58.1 83.9 60.9 Q62.5 91.5 8.2 98.3 L7.4 96.1 Q54.3 85.1 71.4 59.2 H37.9 Q24.1 70.3 5.6 76 L4.5 73.9 Q27.3 60.8 39.3 43.1 Z M31.8 66.3 C42.5 66.5 50.8 69.5 48.8 74.9 Q47.2 80 42.5 76.5 Q37.2 70.7 31.1 68.1 Z"/></g></g><g transform="translate(188 124) scale(1.295)"><path fill="none" stroke="#F5EFE2" stroke-width="2.05" stroke-linejoin="round" d="M1 0 V15 H11 M21 0 V16 M32 16 V1 L44 15 V0 M68 3.5 A7.6 7.6 0 1 0 68.1 12.8 V8.8 H62 M79 16 V.8 L86.1 11.9 93.2 .8 V16 M115 1 H104 V15 H115 M104 8 H113 M125 16 V1 L137 15 V0 M161 3.5 A7.6 7.6 0 1 0 161.1 12.8 V8.8 H155"/></g></g>
+<path d="M275 48 V110" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="312" y="103" font-family="STZhongsong, Songti SC, Noto Serif CJK SC, serif" font-size="56" font-weight="400" fill="#F7F2E8" text-anchor="start">系统架构</text>
+<text x="1658" y="91" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="400" fill="#A2B4BB" text-anchor="end">SYSTEM ARCHITECTURE</text>
+<path d="M1693 56V104" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1726" y="95" font-family="Consolas, Menlo, monospace" font-size="42" font-weight="400" fill="#FFB467" text-anchor="start">01</text>
+<text x="1784" y="93" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="400" fill="#C1CED1" text-anchor="start">/ 03</text>
+<path d="M72 147H1848" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 147H240" fill="none" stroke="#FFB467" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 141v12" fill="none" stroke="#FFB467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1848 141v12" fill="none" stroke="#738A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="workspace">
+<rect x="72" y="195" width="347" height="312" rx="17" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<g transform="translate(103 226) scale(1.5833333333333333)"><path d="M3 5a2 2 0 0 1 2-2h5v6H3z M14 15h7v4a2 2 0 0 1-2 2h-5z M10 6h5q3 0 3 3v6 M3 14h5v5H3z M8 16.5h6" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="157" y="257" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#F7F2E8" text-anchor="start">Vue Flow 画布</text>
+<text x="103" y="309" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">Vue 3  ·  Pinia  ·  Agent 对话</text>
+<path d="M103 337H387" fill="none" stroke="#35454D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="103" y="379" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#FFB467" text-anchor="start">8 类节点</text>
+<text x="103" y="427" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#F7F2E8" text-anchor="start">文本、图像、视频、音频</text>
+<text x="103" y="469" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#F7F2E8" text-anchor="start">三类生成节点及 3D 导演台</text>
+<rect x="72" y="565" width="347" height="136" rx="17" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<g transform="translate(104.5 592.5) scale(1.4583333333333333)"><path d="M7 5L2 12l5 7 M17 5l5 7-5 7 M14 3l-4 18" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="156" y="620" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="700" fill="#F7F2E8" text-anchor="start">MCP 客户端</text>
+<text x="104" y="668" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#C1CED1" text-anchor="start">外部工具读写画布</text>
+</g>
+<g id="fastApi">
+<rect x="546" y="195" width="796" height="506" rx="20" fill="#152027" stroke="#425660" stroke-width="1.7"/>
+<g transform="translate(578.5 221.5) scale(1.4583333333333333)"><path d="M13.5 1.5L4 13h7l-.5 9.5L20 11h-7z" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="631" y="251" font-family="Segoe UI, Arial, sans-serif" font-size="35" font-weight="700" fill="#F7F2E8" text-anchor="start">FastAPI</text>
+<text x="791" y="249" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="400" fill="#FFB467" text-anchor="start">/api/v2</text>
+<text x="1304" y="248" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#C1CED1" text-anchor="end">项目、画布与会话接口</text>
+<path d="M546 274H1342" fill="none" stroke="#34464F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M642 275V326" fill="none" stroke="#799099" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(642 332) rotate(90)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#799099"/>
+<rect x="590" y="333" width="300" height="151" rx="13" fill="#1B272E" stroke="#465A63" stroke-width="1.7"/>
+<g transform="translate(614 359) scale(1.3333333333333333)"><path d="M4 2.5h6v6H4z M14 15.5h6v6h-6z M10 5.5h4a4 4 0 0 1 4 4v2 M14 18.5h-4a4 4 0 0 1-4-4v-2 M15.5 9l2.5 2.5L20.5 9 M3.5 15L6 12.5 8.5 15" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="661" y="385" font-family="Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#F7F2E8" text-anchor="start">LangGraph</text>
+<text x="617" y="430" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">ReAct 循环 · 对话模型</text>
+<text x="617" y="465" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#C1CED1" text-anchor="start">按需规划与多角色委派</text>
+<rect x="1010" y="333" width="299" height="151" rx="13" fill="url(#blue)" stroke="#38636A" stroke-width="1.7"/>
+<g transform="translate(1032.5 358.5) scale(1.375)"><path d="M5 3h11v8M5 3a3 3 0 0 0-3 3v13a2 2 0 0 0 2 2h7M6 3v13H4a2 2 0 0 0-2 2M19 15.5a4 4 0 1 0-8 0a4 4 0 0 0 8 0m-1 3 3.5 3.5" fill="none" stroke="#71D1CE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1080" y="386" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" fill="#F7F2E8" text-anchor="start">项目知识库</text>
+<text x="1037" y="430" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">父子分段 · 版本过滤</text>
+<text x="1037" y="465" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#71D1CE" text-anchor="start">BM25 + 向量 → RRF</text>
+<path d="M890 409H1003" fill="none" stroke="#71D1CE" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1009 409) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#71D1CE"/>
+<text x="950" y="395" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#71D1CE" text-anchor="middle">检索</text>
+<rect x="590" y="552" width="719" height="121" rx="14" fill="url(#bronze)" stroke="#9A683A" stroke-width="2.2"/>
+<g transform="translate(614.5 575.5) scale(1.4583333333333333)"><path d="M9 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9 M15 12H2 M10 7l5 5-5 5" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="669" y="604" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="700" fill="#F7F2E8" text-anchor="start">统一写入</text>
+<text x="824" y="603" font-family="Consolas, Menlo, monospace" font-size="26" font-weight="400" fill="#FFB467" text-anchor="start">CommandExecutor</text>
+<text x="618" y="649" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#F7F2E8" text-anchor="start">画布变更与生成任务</text>
+<path d="M846 629V652" fill="none" stroke="#705439" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="873" y="649" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">版本校验   ·   命令去重   ·   回执重放</text>
+<path d="M741 484V545" fill="none" stroke="#FFB467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(741 551) rotate(90)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#FFB467"/>
+<text x="758" y="525" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#FFB467" text-anchor="start">写工具</text>
+<path d="M567 274V570Q567 586 582 586H583" fill="none" stroke="#799099" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(590 586) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#799099"/>
+</g>
+<g id="persistence">
+<rect x="1470" y="195" width="378" height="506" rx="17" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<g transform="translate(1499 219) scale(1.5)"><path d="M3 6V18a9 3.5 0 0 0 18 0V6M3 6a9 3.5 0 0 1 18 0a9 3.5 0 0 1-18 0 M3 12a9 3.5 0 0 0 18 0" fill="none" stroke="#71D1CE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1551" y="248" font-family="Segoe UI, Arial, sans-serif" font-size="33" font-weight="700" fill="#F7F2E8" text-anchor="start">PostgreSQL</text>
+<path d="M1500 267H1818" fill="none" stroke="#35454D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1502" y="310" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" fill="#F7F2E8" text-anchor="start">会话与检查点</text>
+<text x="1502" y="347" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="400" fill="#71D1CE" text-anchor="start">AsyncPostgresSaver</text>
+<path d="M1500 375H1818" fill="none" stroke="#35454D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1502" y="418" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" fill="#F7F2E8" text-anchor="start">资料与向量索引</text>
+<text x="1502" y="460" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">文档版本、分段与证据</text>
+<text x="1502" y="497" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#71D1CE" text-anchor="start">pgvector  ·  1024 维向量</text>
+<path d="M1500 527H1818" fill="none" stroke="#35454D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1502" y="569" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="700" fill="#F7F2E8" text-anchor="start">业务事务</text>
+<text x="1502" y="611" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">画布版本、命令回执与事件</text>
+<text x="1502" y="654" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21.7" font-weight="400" fill="#FFB467" text-anchor="start">同一事务写入任务与 Outbox</text>
+</g>
+<g id="requestPath">
+<path d="M420 238H539" fill="none" stroke="#FFB467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(545 238) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#FFB467"/>
+<text x="482" y="222" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="500" fill="#FFB467" text-anchor="middle">REST</text>
+<path d="M545 422H426" fill="none" stroke="#71D1CE" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 7"/>
+<path transform="translate(420 422) rotate(180)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#71D1CE"/>
+<text x="482" y="406" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="500" fill="#71D1CE" text-anchor="middle">SSE</text>
+<text x="482" y="456" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="400" fill="#C1CED1" text-anchor="middle">事件流</text>
+<path d="M420 636H583" fill="none" stroke="#FFB467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(589 636) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#FFB467"/>
+<text x="482" y="620" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#FFB467" text-anchor="middle">画布工具</text>
+<path d="M743 332V319Q743 301 761 301H1463" fill="none" stroke="#799099" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1469 301) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#799099"/>
+<path d="M1310 410H1463" fill="none" stroke="#71D1CE" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1469 410) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#71D1CE"/>
+<text x="1390" y="394" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#71D1CE" text-anchor="middle">查询</text>
+<path d="M1310 610H1463" fill="none" stroke="#FFB467" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1469 610) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#FFB467"/>
+<text x="1390" y="594" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#FFB467" text-anchor="middle">事务</text>
+</g>
+<g id="generationPipeline">
+<text x="72" y="775" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="31" font-weight="700" fill="#F7F2E8" text-anchor="start">异步媒体生成</text>
+<path d="M291 766H1585" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1659 702V810" fill="none" stroke="#FFB467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1659 816) rotate(90)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#FFB467"/>
+<text x="1677" y="768" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="400" fill="#FFB467" text-anchor="start">读取待发记录</text>
+<rect x="1470" y="817" width="378" height="134" rx="15" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<g transform="translate(1499 846) scale(1.3333333333333333)"><path d="M2 10L22 2l-7 20-4-9z M11 13 22 2" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1547" y="873" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" fill="#F7F2E8" text-anchor="start">任务发布器</text>
+<text x="1498" y="922" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">扫描 Outbox，失败后补投</text>
+<rect x="1016" y="817" width="320" height="134" rx="15" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<g transform="translate(1045 846) scale(1.3333333333333333)"><path d="M2 5h20M2 19h20M3 9h4v6H3zM10 9h4v6h-4zM17 9h4v6h-4z" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1093" y="873" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" fill="#F7F2E8" text-anchor="start">RabbitMQ</text>
+<text x="1044" y="922" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">传递可执行的步骤消息</text>
+<rect x="548" y="817" width="327" height="134" rx="15" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<g transform="translate(577 846) scale(1.3333333333333333)"><path d="M6 5h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z M9 9h6v6H9z M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="625" y="873" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" fill="#F7F2E8" text-anchor="start">Worker</text>
+<text x="576" y="922" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">领取步骤、执行任务</text>
+<rect x="72" y="817" width="347" height="134" rx="15" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<g transform="translate(101 846) scale(1.3333333333333333)"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 8l6 4-6 4z" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="149" y="873" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="700" fill="#F7F2E8" text-anchor="start">媒体模型与存储</text>
+<text x="100" y="922" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">保存图像、音频和视频</text>
+<path d="M1470 888H1343" fill="none" stroke="#FFB467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1337 888) rotate(180)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#FFB467"/>
+<text x="1403" y="872" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#FFB467" text-anchor="middle">发布</text>
+<path d="M1016 888H882" fill="none" stroke="#FFB467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(876 888) rotate(180)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#FFB467"/>
+<text x="945.5" y="872" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#FFB467" text-anchor="middle">消费</text>
+<path d="M548 888H426" fill="none" stroke="#FFB467" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(420 888) rotate(180)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#FFB467"/>
+<text x="483.5" y="872" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="400" fill="#FFB467" text-anchor="middle">生成</text>
+<path d="M712 952V991Q712 1014 735 1014H1856Q1881 1014 1881 989V638Q1881 617 1861 617H1855" fill="none" stroke="#71D1CE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 8"/>
+<path transform="translate(1849 617) rotate(180)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#71D1CE"/>
+<rect x="1058" y="991" width="485" height="46" rx="0" fill="#10171C" stroke="none" stroke-width="1.7"/>
+<text x="1300" y="1022" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="400" fill="#71D1CE" text-anchor="middle">回写任务状态、素材引用与画布事件</text>
+</g>
+</svg>

@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="figureTitle description" lang="zh-CN">
+<title id="figureTitle">灵梦 · RAG 评测</title><desc id="description">三个中文影视项目共 100 题。单次检索 60 题按题平均，RRF 证据 Recall@5 为 91.79%。深井焰痕的 14 道多证据题中，最终引用覆盖从 56 项到 60 项再到 72 项，分母为 75 项必要事实。12 月 25 日完成 55 道 Agent 题，602 张引用卡全部可回读。</desc>
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#151D21"/><stop offset="0.64" stop-color="#10171B"/><stop offset="1" stop-color="#10181D"/></linearGradient>
+<linearGradient id="bronze" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#352A20"/><stop offset="1" stop-color="#241F1C"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182D32"/><stop offset="1" stop-color="#162329"/></linearGradient>
+<pattern id="dots" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.05" fill="#88A6AE" opacity=".11"/></pattern>
+</defs>
+<g id="background">
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="url(#base)" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="146" width="1920" height="934" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.7"/>
+</g>
+<g id="heading">
+<g transform="translate(62 43) scale(.443)"><g transform="translate(0 0) scale(1.24)"><path fill="#D9822B" fill-rule="evenodd" d="M33 13.2 C47.8 19.1 57.2 15.9 73 22.3 C83.1 26.4 88.1 32.5 91.6 39.2 Q92.9 41.9 95.7 39.4 C101.6 34.1 106.2 30.9 112.7 32.7 Q116.5 31.2 121.7 30.8 C111.3 36 109.5 44.8 102.4 53.1 C111.8 57.5 115.7 67.8 119.1 84.3 C113.2 71.6 101.2 67.4 87.2 63.4 C68 75.3 42.5 80.3 25.2 101.9 C20.9 107.3 22.6 108.1 27.1 108.1 H79.5 C85.6 108.1 89.6 103.6 89.6 97.7 V78.3 Q89.6 73.1 97 69.6 V98.3 C97 108.1 89.9 115.3 79.4 115.3 H24.2 C14.3 115.3 6.7 108.2 6.7 97.9 V42.7 C6.7 32.1 14 24.8 24.3 24.8 H49.8 C44.8 21.3 37.4 18.1 33 13.2 Z M24.3 32 C18.2 32 14 36.6 14 42.7 V94.8 Q14 101.6 21.7 97.6 C30.8 93.1 41.3 80.8 54.1 74 C39.4 75.4 26.5 78.3 16.1 84.1 C35.5 68.6 65.6 70.1 74.5 54.8 C63.8 51.2 62.2 40 55.4 32 Z M58.7 25.9 C70.2 31.2 77.2 40.9 80.7 49.1 C79.6 38.9 73.9 30.5 58.7 25.9 Z"/><circle cx="32" cy="46.8" r="9.75" fill="#D9822B"/></g><g transform="translate(184 16) scale(1.03)"><g fill="#F5EFE2"><path d="M11 6.4 H75.2 L80.1 1.9 91.2 9.1 87 12.4 V43.3 L77 46.1 V41.5 H11.7 L9.7 37.4 H77 V26.1 H16.1 L14.1 22 H77 V10.5 H13 Z M44.8 44.2 L58.6 46.4 55.3 49.9 C53.1 75.7 38.5 91.3 2.3 97.6 L1.6 95.1 C31 85.4 44.1 70.1 44.8 44.2 Z M52.3 48.5 C58.5 70.8 76.7 82.3 98.9 85.7 L98.8 87.5 Q92 89.8 89.6 96.4 Q59 86.8 50.8 53.4 Z M21.7 50.9 C26.7 61.6 23.7 72.7 15.7 74.2 C9 75.5 6.6 68.7 12.3 65.2 Q19.2 61.1 19.6 51.2 Z M78.7 49.1 L91.3 56.4 86.3 57.2 Q77.6 63 65.6 67 L64 64.8 Q73.2 58.3 78.7 49.1 Z"/><path transform="translate(112 0)" d="M22.2 1.8 L34.4 4.3 31.1 6.9 V46 L22.2 48.3 Z M2.2 15.7 H34.9 L40 9.4 47.5 16.5 V19.6 H4.1 Z M20.8 17.6 L28.5 19.6 Q19.7 38.6 1.6 48.9 L.45 46.8 Q14.7 33 20.8 17.6 Z M30 23 C39.4 24.1 48 28.3 46.2 34.8 Q44.5 40 39.7 36 Q35.7 29 29.1 24.7 Z M66.9 1.4 L79.4 4.1 76.1 7 V45.9 L66.9 48.1 Z M51.2 15.7 H84.7 L90.4 8.8 99.5 16.9 V19.6 H53 Z M65.4 18.6 L72.6 20 Q63.8 35.6 47.6 42.8 L46.2 41 Q59 31.5 65.4 18.6 Z M75 18.1 Q83.3 32 100.1 36 L99.9 37.9 Q94.4 39.3 91.7 45.5 Q78.6 37.5 73.4 19.1 Z M38.5 44 L50.6 48.1 47.1 49.7 42.1 55.1 H71.5 L77.7 50.3 88.5 58.1 83.9 60.9 Q62.5 91.5 8.2 98.3 L7.4 96.1 Q54.3 85.1 71.4 59.2 H37.9 Q24.1 70.3 5.6 76 L4.5 73.9 Q27.3 60.8 39.3 43.1 Z M31.8 66.3 C42.5 66.5 50.8 69.5 48.8 74.9 Q47.2 80 42.5 76.5 Q37.2 70.7 31.1 68.1 Z"/></g></g><g transform="translate(188 124) scale(1.295)"><path fill="none" stroke="#F5EFE2" stroke-width="2.05" stroke-linejoin="round" d="M1 0 V15 H11 M21 0 V16 M32 16 V1 L44 15 V0 M68 3.5 A7.6 7.6 0 1 0 68.1 12.8 V8.8 H62 M79 16 V.8 L86.1 11.9 93.2 .8 V16 M115 1 H104 V15 H115 M104 8 H113 M125 16 V1 L137 15 V0 M161 3.5 A7.6 7.6 0 1 0 161.1 12.8 V8.8 H155"/></g></g>
+<path d="M275 48 V110" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="312" y="103" font-family="STZhongsong, Songti SC, Noto Serif CJK SC, serif" font-size="56" font-weight="400" fill="#F7F2E8" text-anchor="start">RAG 评测</text>
+<text x="1658" y="91" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="400" fill="#A2B4BB" text-anchor="end">RAG EVALUATION</text>
+<path d="M1693 56V104" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1726" y="95" font-family="Consolas, Menlo, monospace" font-size="42" font-weight="400" fill="#FFB467" text-anchor="start">03</text>
+<text x="1784" y="93" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="400" fill="#C1CED1" text-anchor="start">/ 03</text>
+<path d="M72 147H1848" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 147H240" fill="none" stroke="#FFB467" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 141v12" fill="none" stroke="#FFB467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1848 141v12" fill="none" stroke="#738A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="corpus">
+<text x="73" y="212" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="34" font-weight="700" fill="#F7F2E8" text-anchor="start">100 道评测题</text>
+<path d="M324 182V216" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="349" y="209" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="400" fill="#C1CED1" text-anchor="start">《雾港渡口》  《梨园旧案》  《深井焰痕》</text>
+<text x="1847" y="209" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#C1CED1" text-anchor="end">60 道检索题    /    57 道 Agent 题    /    17 道重合</text>
+</g>
+<g id="recall">
+<rect x="72" y="253" width="855" height="474" rx="17" fill="#151F25" stroke="#35454D" stroke-width="1.7"/>
+<g transform="translate(105 288) scale(1.4166666666666667)"><path d="M4 20V10 M12 20V3 M20 20V7" fill="none" stroke="#FFB467" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="158" y="316" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#F7F2E8" text-anchor="start">单次检索的证据 Recall@5</text>
+<text x="108" y="361" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">60 道题，含 238 项必要事实，逐题计算前五段覆盖率后取平均</text>
+<path d="M339 400V661" fill="none" stroke="#607079" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="339" y="696" font-family="Consolas, Menlo, monospace" font-size="21" font-weight="400" fill="#A2B4BB" text-anchor="middle">0%</text>
+<path d="M440.75 400V661" fill="none" stroke="#34434B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="440.75" y="696" font-family="Consolas, Menlo, monospace" font-size="21" font-weight="400" fill="#A2B4BB" text-anchor="middle">25%</text>
+<path d="M542.5 400V661" fill="none" stroke="#34434B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="542.5" y="696" font-family="Consolas, Menlo, monospace" font-size="21" font-weight="400" fill="#A2B4BB" text-anchor="middle">50%</text>
+<path d="M644.25 400V661" fill="none" stroke="#34434B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="644.25" y="696" font-family="Consolas, Menlo, monospace" font-size="21" font-weight="400" fill="#A2B4BB" text-anchor="middle">75%</text>
+<path d="M746 400V661" fill="none" stroke="#34434B" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="746" y="696" font-family="Consolas, Menlo, monospace" font-size="21" font-weight="400" fill="#A2B4BB" text-anchor="middle">100%</text>
+<text x="110" y="435" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" fill="#FFB467" text-anchor="start">RRF 双路融合</text>
+<rect x="339" y="413" width="407" height="26" rx="4" fill="#273841" stroke="none" stroke-width="1.7"/>
+<rect x="339" y="413" width="373.5853000000001" height="26" rx="4" fill="#FAAB54" stroke="none" stroke-width="1.7"/>
+<text x="892" y="437" font-family="Consolas, Menlo, monospace" font-size="30" font-weight="700" fill="#FFB467" text-anchor="end">91.79%</text>
+<text x="110" y="504.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#F7F2E8" text-anchor="start">BM25 关键词</text>
+<rect x="339" y="482.5" width="407" height="26" rx="4" fill="#273841" stroke="none" stroke-width="1.7"/>
+<rect x="339" y="482.5" width="371.99800000000005" height="26" rx="4" fill="#7798A7" stroke="none" stroke-width="1.7"/>
+<text x="892" y="506.5" font-family="Consolas, Menlo, monospace" font-size="30" font-weight="700" fill="#F7F2E8" text-anchor="end">91.40%</text>
+<text x="110" y="574" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#F7F2E8" text-anchor="start">RRF + BGE 重排</text>
+<rect x="339" y="552" width="407" height="26" rx="4" fill="#273841" stroke="none" stroke-width="1.7"/>
+<rect x="339" y="552" width="345.50230000000005" height="26" rx="4" fill="#7798A7" stroke="none" stroke-width="1.7"/>
+<text x="892" y="576" font-family="Consolas, Menlo, monospace" font-size="30" font-weight="700" fill="#F7F2E8" text-anchor="end">84.89%</text>
+<text x="110" y="643.5" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="400" fill="#F7F2E8" text-anchor="start">Dense 向量</text>
+<rect x="339" y="621.5" width="407" height="26" rx="4" fill="#273841" stroke="none" stroke-width="1.7"/>
+<rect x="339" y="621.5" width="338.3391" height="26" rx="4" fill="#7798A7" stroke="none" stroke-width="1.7"/>
+<text x="892" y="645.5" font-family="Consolas, Menlo, monospace" font-size="30" font-weight="700" fill="#F7F2E8" text-anchor="end">83.13%</text>
+</g>
+<g id="coverage">
+<rect x="961" y="253" width="887" height="474" rx="17" fill="#151F25" stroke="#35454D" stroke-width="1.7"/>
+<g transform="translate(993 287) scale(1.5)"><path d="M3 3v18h18 M6 15l5-6 4 3 6-8" fill="none" stroke="#71D1CE" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="1046" y="316" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#F7F2E8" text-anchor="start">多证据覆盖率</text>
+<text x="987" y="361" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="start">《深井焰痕》14 道多证据题，按 75 项必要事实逐项计分</text>
+<path d="M1445 305h40" fill="none" stroke="#71D1CE" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1465" cy="305" r="7.8" fill="#71D1CE" stroke="#172127" stroke-width="2.3"/>
+<text x="1496" y="313" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="600" fill="#71D1CE" text-anchor="start">工具交付</text>
+<path d="M1640 305h40" fill="none" stroke="#FFB467" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1653" y="298" width="14" height="14" rx="2" fill="#FFB467" stroke="#172127" stroke-width="1.6"/>
+<text x="1691" y="313" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="600" fill="#FFB467" text-anchor="start">最终引用</text>
+<path d="M1088 647.5H1805" fill="none" stroke="#394850" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1067" y="654.5" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="400" fill="#A2B4BB" text-anchor="end">70%</text>
+<path d="M1088 571H1805" fill="none" stroke="#394850" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="1067" y="578" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="400" fill="#A2B4BB" text-anchor="end">80%</text>
+<path d="M1088 494.5H1805" fill="none" stroke="#394850" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="1067" y="501.5" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="400" fill="#A2B4BB" text-anchor="end">90%</text>
+<path d="M1088 418H1805" fill="none" stroke="#394850" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<text x="1067" y="425" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="400" fill="#A2B4BB" text-anchor="end">100%</text>
+<text x="1153" y="696" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="middle">11 月基线</text>
+<text x="1447" y="696" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="middle">12 月 17 日</text>
+<text x="1741" y="696" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="middle">12 月 25 日</text>
+<path d="M1153 479.2L1447 469.00000000000006L1741 428.2" fill="none" stroke="#71D1CE" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1153" cy="479.2" r="7.8" fill="#71D1CE" stroke="#172127" stroke-width="2.3"/>
+<rect x="1125.5" y="439.2" width="55" height="28" rx="0" fill="#151F25" stroke="none" stroke-width="1.7"/>
+<text x="1153" y="460.2" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#71D1CE" text-anchor="middle">92%</text>
+<circle cx="1447" cy="469.00000000000006" r="7.8" fill="#71D1CE" stroke="#172127" stroke-width="2.3"/>
+<rect x="1400" y="429.00000000000006" width="94" height="28" rx="0" fill="#151F25" stroke="none" stroke-width="1.7"/>
+<text x="1447" y="450.00000000000006" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#71D1CE" text-anchor="middle">93.33%</text>
+<circle cx="1741" cy="428.2" r="7.8" fill="#71D1CE" stroke="#172127" stroke-width="2.3"/>
+<rect x="1694" y="388.2" width="94" height="28" rx="0" fill="#151F25" stroke="none" stroke-width="1.7"/>
+<text x="1741" y="409.2" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#71D1CE" text-anchor="middle">98.67%</text>
+<path d="M1153 611.8L1447 571L1741 448.6" fill="none" stroke="#FFB467" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1146" y="604.8" width="14" height="14" rx="2" fill="#FFB467" stroke="#172127" stroke-width="1.6"/>
+<rect x="1106" y="632.8" width="94" height="28" rx="0" fill="#151F25" stroke="none" stroke-width="1.7"/>
+<text x="1153" y="653.8" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#FFB467" text-anchor="middle">74.67%</text>
+<rect x="1440" y="564" width="14" height="14" rx="2" fill="#FFB467" stroke="#172127" stroke-width="1.6"/>
+<rect x="1419.5" y="592" width="55" height="28" rx="0" fill="#151F25" stroke="none" stroke-width="1.7"/>
+<text x="1447" y="613" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#FFB467" text-anchor="middle">80%</text>
+<rect x="1734" y="441.6" width="14" height="14" rx="2" fill="#FFB467" stroke="#172127" stroke-width="1.6"/>
+<rect x="1713.5" y="469.6" width="55" height="28" rx="0" fill="#151F25" stroke="none" stroke-width="1.7"/>
+<text x="1741" y="490.6" font-family="Consolas, Menlo, monospace" font-size="25" font-weight="700" fill="#FFB467" text-anchor="middle">96%</text>
+</g>
+<g id="agentResults">
+<text x="73" y="788" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#F7F2E8" text-anchor="start">Agent 执行与引用</text>
+<text x="1848" y="787" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#A2B4BB" text-anchor="end">11 月基线    →    12 月 17 日    →    12 月 25 日</text>
+<path d="M72 813H1848" fill="none" stroke="#35454D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="74" y="862" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="600" fill="#F7F2E8" text-anchor="start">流程完成率</text>
+<text x="72" y="928" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" fill="#FFB467" text-anchor="start">96.49%</text>
+<text x="74" y="977" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">44/57   →   57/57   →   55/57</text>
+<path d="M490 846V976" fill="none" stroke="#35454D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="527" y="862" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="600" fill="#F7F2E8" text-anchor="start">模型调用变化</text>
+<text x="525" y="928" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" fill="#FFB467" text-anchor="start">−29.1%</text>
+<text x="527" y="977" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">657 次   →   469 次   →   466 次</text>
+<path d="M938 846V976" fill="none" stroke="#35454D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="975" y="862" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="600" fill="#F7F2E8" text-anchor="start">正文引用标记绑定率</text>
+<text x="973" y="928" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" fill="#71D1CE" text-anchor="start">99.92%</text>
+<text x="975" y="977" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">1,205 / 1,206 处标记成功绑定</text>
+<path d="M1386 846V976" fill="none" stroke="#35454D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1423" y="862" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="600" fill="#F7F2E8" text-anchor="start">引用卡原文回读</text>
+<text x="1421" y="928" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" fill="#71D1CE" text-anchor="start">602 / 602</text>
+<text x="1423" y="977" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">每条答复内去重后逐卡核验</text>
+</g>
+</svg>
