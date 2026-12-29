@@ -186,7 +186,7 @@ def prepareRequest(engine: Engine, config: ApiConfig, projectId: UUID, arguments
             end = duration
         if not 0 <= begin < end <= duration:
             raise ApiError(422, "invalidVideoRange", "视频区间必须满足 0 <= start < end <= duration")
-        count = selection.count or 4
+        count = selection.count or (3 if selection.referenceAssetId else 4)
         requested = []
         for index in range(count):
             requested.append(begin + (end - begin) * (index + 0.5) / count)
@@ -201,6 +201,9 @@ def prepareRequest(engine: Engine, config: ApiConfig, projectId: UUID, arguments
         "strategy": "videoFramesV1", "ffmpegVersion": ffmpegVersion, "probeVersion": probeVersion,
         "maxDimension": config.agentImageMaxDimension, "maxBytes": config.agentImageMaxBytes,
     }
+    # 帧缓存只依赖视频及采样方案，换参考图不必解码同一批视频帧。
+    if selection.strategy:
+        request["observationStrategy"] = selection.strategy
     identity = json.dumps(request, sort_keys=True, separators=(",", ":"), allow_nan=False)
     request["frameSetId"] = str(uuid5(selection.assetId, identity))
     return request
@@ -367,18 +370,26 @@ def frameResult(manifest: dict, digest: str) -> tuple[dict, list[dict]]:
         "frameSetId": request["frameSetId"], "sourceAssetId": request["assetId"],
         "sourceHash": request["sourceHash"], "durationSeconds": request["duration"],
         "sampling": request["sampling"], "frames": manifest["frames"],
+        "strategy": request.get("observationStrategy", "detail"), "maxDimension": request["maxDimension"],
         "unavailableTimestampsSeconds": manifest["unavailableTimestampsSeconds"],
         "duplicateTimestampsSeconds": manifest.get("duplicateTimestampsSeconds", []),
         "requestedCount": len(request["timestampsSeconds"]), "returnedCount": len(manifest["frames"]),
-        "selectionRule": "取目标时间或之后的首个可解码帧；相同实际帧只返回一次，无后续帧时明确列为未取得",
+        "selectionRule": "取目标时间或之后的首个可解码帧。相同实际帧只返回一次，无后续帧时列为未取得",
         "coverage": "仅观察所列实际时间点的采样画面，不覆盖完整视频或音轨",
     }
+    sampling = request["sampling"]
+    if sampling["mode"] == "range":
+        outside = [frame["actualSeconds"] for frame in manifest["frames"]
+                   if not sampling["startSeconds"] <= frame["actualSeconds"] < sampling["endSeconds"]]
+        if outside:
+            result["outsideRangeActualSeconds"] = outside
+            result["coverage"] += "。区间外的帧不能作为指定区间内的依据"
     views = []
     for frame in manifest["frames"]:
         views.append({
             **frame, "kind": "videoFrame", "assetId": request["assetId"], "sourceHash": request["sourceHash"],
             "frameSetId": request["frameSetId"], "manifestSha256": digest,
-            "strategy": request["strategy"], "request": request,
+            "strategy": request["strategy"], "observationStrategy": result["strategy"], "request": request,
         })
     return result, views
 

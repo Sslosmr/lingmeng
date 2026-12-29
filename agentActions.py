@@ -7,7 +7,8 @@ from sqlalchemy import select
 
 from apiErrors import ApiError
 from knowledge.retrieval import KnowledgeRetrieval
-from agentImages import prepareImage
+from agentImages import prepareImage, visualConfig
+from agentSchemas import VisualStrategy
 from agentInputs import readReference
 from agentMemory import AgentMemoryCommand, changeProjectMemory
 from canvas import CanvasService
@@ -110,7 +111,10 @@ class AgentActions:
                     return receipt
                 raise ApiError(409, "memoryProtocolChanged", "项目记忆已切换为 Markdown，请重新读取后保存")
             request = AgentMemoryCommand.model_validate(saved)
-            status, body = changeProjectMemory(self.canvas.commands, self.config.dataDirectory, UUID(state["projectId"]), request, forAgent=True)
+            status, body = changeProjectMemory(
+                self.canvas.commands, self.config.dataDirectory, UUID(state["projectId"]), request,
+                runId=UUID(state["runId"]), inputMessageId=state["inputMessageId"],
+            )
             return {"status": status, **body["data"], "message": "项目记忆已保存，请简短说明本次变更"}
         if name == "applyCanvasChanges":
             request = CanvasCommand.model_validate(prepared["request"])
@@ -186,11 +190,13 @@ class AgentActions:
     def readReference(self, state: dict, args: dict, maxBytes: int = 16384) -> dict:
         return readReference(self.generation.engine, UUID(state["runId"]), args, maxBytes)
 
-    def readAsset(self, state: dict, assetId: str, mode: str = "metadata") -> dict:
+    def readAsset(self, state: dict, assetId: str, mode: str = "metadata", strategy: VisualStrategy = "detail") -> dict:
         if mode not in {"metadata", "image"}:
             raise ValueError("mode 必须为 metadata 或 image")
         if mode == "image":
-            view = prepareImage(self.generation.engine, self.config, UUID(state["projectId"]), UUID(assetId))
+            config = visualConfig(self.config, strategy)
+            view = prepareImage(self.generation.engine, config, UUID(state["projectId"]), UUID(assetId))
+            view["observationStrategy"] = strategy
             return {"imageView": view}
         with self.generation.engine.connect() as connection:
             row = connection.execute(

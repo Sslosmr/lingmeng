@@ -13,7 +13,8 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from agentActions import AgentActions
 from agentCanvasTools import canvasToolDefinitions, readCanvasTool
-from agentImages import assembleMessages
+from agentContext import writeReceipt
+from agentImages import assembleMessages, imageIndex, recordVision, visualTools
 from agentTeams import teamInstructions
 from apiErrors import ApiError
 from knowledge.citations import CitationAliases, evidenceItems, evidenceMarker
@@ -120,28 +121,6 @@ def prepareChildWrite(actions: AgentActions, state: dict, task: dict, call: dict
     return prepared
 
 
-def writeReceipt(toolName: str, result: dict) -> dict:
-    if toolName == "saveDocument" and "document" in result:
-        document = result["document"]
-        return {"commandId": result["commandId"], "documentId": document["id"],
-                "nodeId": document["nodeId"], "revision": document["revision"]}
-    if toolName != "applyCanvasChanges" or "revision" not in result:
-        return {}
-    changes = []
-    for change in result["changes"]:
-        identity = {"type": change["type"]}
-        for key in ("nodeId", "edgeId"):
-            if key in change:
-                identity[key] = change[key]
-        if "node" in change:
-            identity["nodeId"] = change["node"]["id"]
-        if "edge" in change:
-            identity["edgeId"] = change["edge"]["id"]
-        changes.append(identity)
-    return {"commandId": result["commandId"], "canvasId": result["canvasId"],
-            "revision": result["revision"], "changes": changes}
-
-
 def childToolResult(task: dict, call: dict, result: dict) -> dict:
     message = ToolMessage(content=json.dumps(result, ensure_ascii=False, default=str),
                           tool_call_id=call["id"], name=call["name"], id=str(uuid4()))
@@ -242,6 +221,9 @@ def createDelegationGraph(
         instructions = teamInstructions(task.get("team"), task["request"]["role"])
         if instructions:
             system.content += "\n" + instructions
+        if task["imageViews"]:
+            tools = visualTools(tools)
+            system.content += "\n如需继续调用工具，用工具参数 visualNote 简记本次实际所见和不确定项，记录后将释放图片。"
         aliases = CitationAliases(state)
         messages = aliases.project([system, *task["messages"]])
         inputs = await asyncio.to_thread(assembleMessages, actions.config, messages, task["imageViews"], tools)
@@ -250,6 +232,8 @@ def createDelegationGraph(
             raise ValueError("子 Agent 返回的消息或工具参数无效")
         if len(response.tool_calls) > 1:
             raise ValueError("子 Agent 一次只能调用一个工具")
+        if recordVision(response, task["imageViews"]):
+            task["imageViews"] = []
         aliases.restoreResponse(response)
         response.id = str(uuid4())
         task["messages"] = [*task["messages"], response]
@@ -307,7 +291,7 @@ def createDelegationGraph(
         if view:
             view["source"] = {"tool": name, "callId": call["id"]}
             task["imageViews"] = [view]
-            result["image"] = {"assetId": view["assetId"], "message": "下一次模型调用提供此图片"}
+            result["image"] = imageIndex(view)
         return {"subTask": childToolResult(task, call, result)}
 
     async def executeStep(state: DelegationState) -> dict:

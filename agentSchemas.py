@@ -39,10 +39,13 @@ AgentAttachmentInput = Annotated[ImageAttachmentInput | TextAttachmentInput | Vi
 
 
 VideoTime = Annotated[float, Field(strict=True, ge=0, allow_inf_nan=False)]
+VisualStrategy = Literal["overview", "detail"]
 
 
 class VideoFrameInput(DataModel):
     assetId: UUID
+    referenceAssetId: UUID | None = None
+    strategy: VisualStrategy | None = None
     startSeconds: VideoTime | None = None
     endSeconds: VideoTime | None = None
     count: Annotated[StrictInt, Field(ge=1, le=4)] | None = None
@@ -50,12 +53,20 @@ class VideoFrameInput(DataModel):
 
     @model_validator(mode="after")
     def validateSelection(self) -> "VideoFrameInput":
-        if self.timestampsSeconds is None:
-            return self
-        if self.startSeconds is not None or self.endSeconds is not None or self.count is not None:
-            raise ValueError("指定时间点与区间采样参数不能同时使用")
-        self.timestampsSeconds = sorted(set(self.timestampsSeconds))
+        if self.timestampsSeconds is not None:
+            if self.startSeconds is not None or self.endSeconds is not None or self.count is not None:
+                raise ValueError("指定时间点与区间采样参数不能同时使用")
+            self.timestampsSeconds = sorted(set(self.timestampsSeconds))
+        if self.referenceAssetId == self.assetId:
+            raise ValueError("参考图必须是独立的图片资产")
+        if self.referenceAssetId and (self.count or len(self.timestampsSeconds or [])) > 3:
+            raise ValueError("联合观察包含一张参考图，最多可选三个视频时间点，请分批核查")
         return self
+
+    @property
+    def observationStrategy(self) -> VisualStrategy:
+        targeted = self.timestampsSeconds is not None or self.startSeconds is not None or self.endSeconds is not None
+        return self.strategy or ("detail" if targeted else "overview")
 
 
 class HistoryInput(DataModel):
@@ -76,6 +87,7 @@ class HistoryInput(DataModel):
 
 class ReferenceInput(DataModel):
     refId: UUID | None = None
+    part: Literal["content", "config"] = "content"
     beforeMessageId: Utf8Text | None = Field(default=None, min_length=1, max_length=200)
     query: Utf8Text | None = Field(default=None, min_length=1, max_length=200)
     offset: Annotated[StrictInt, Field(ge=0)] = 0
@@ -87,6 +99,8 @@ class ReferenceInput(DataModel):
             raise ValueError("按 refId 读取内容时不能同时搜索或翻阅目录")
         if self.refId is None and self.offset:
             raise ValueError("offset 仅用于按 refId 分段读取内容；翻阅目录请使用 beforeMessageId")
+        if self.refId is None and self.part == "config":
+            raise ValueError("读取节点配置必须指定 refId")
         return self
 
 

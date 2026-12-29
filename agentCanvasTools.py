@@ -1,11 +1,12 @@
 """主 Agent 和子 Agent 共用的画布工具描述与读取入口。"""
 
 import asyncio
+import json
 from uuid import UUID
 
 from agentActions import AgentActions
 from agentContext import toolPageBudget
-from agentInputs import textPage
+from agentInputs import textPage, toolResultBytes
 from agentSkills import readSkill
 from apiErrors import ApiError
 
@@ -21,16 +22,17 @@ canvasToolDefinitions = [
     }},
     {"type": "function", "function": {
         "name": "getCanvas",
-        "description": "分页读取当前画布的节点概览、端口、连线、当前输出及画布 revision。",
+        "description": "分页读取当前画布的节点概览、端口、连线、当前输出及画布 revision。按 nextOffset 续读。",
         "parameters": {"type": "object", "properties": {
             "offset": {"type": "integer", "minimum": 0},
         }, "additionalProperties": False},
     }},
     {"type": "function", "function": {
         "name": "readNodes",
-        "description": "按节点 ID 批量读取当前画布上指定节点的完整配置、端口与配置版本（一次最多 20 个）。",
+        "description": "读取当前画布节点配置、端口和版本（最多 20 个）。过大时返回 nodesJson 片段，保持 nodeIds 不变按 nextOffset 续读，画布 revision 变化时重新读取。",
         "parameters": {"type": "object", "properties": {
             "nodeIds": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 20},
+            "offset": {"type": "integer", "minimum": 0},
         }, "required": ["nodeIds"], "additionalProperties": False},
     }},
     {"type": "function", "function": {
@@ -56,9 +58,10 @@ canvasToolDefinitions = [
     }},
     {"type": "function", "function": {
         "name": "readAsset",
-        "description": "读取同项目媒体资源：metadata 模式返回格式、尺寸、时长等元数据；image 模式在下一次模型调用中提供真实画面供观察。",
+        "description": "读取同项目素材。metadata 仅返回元数据。image 读取图片，strategy=overview 看构图，detail 核对细节。与视频对照时直接给 readVideoFrames 传 referenceAssetId。",
         "parameters": {"type": "object", "properties": {
-            "assetId": {"type": "string"}, "mode": {"type": "string", "enum": ["metadata", "image"]}},
+            "assetId": {"type": "string"}, "mode": {"type": "string", "enum": ["metadata", "image"]},
+            "strategy": {"type": "string", "enum": ["overview", "detail"]}},
             "required": ["assetId"], "additionalProperties": False},
     }},
     {"type": "function", "function": {
@@ -66,10 +69,11 @@ canvasToolDefinitions = [
         "description": (
             "查阅本会话用户随消息提交的附件与 @ 节点提及快照（反映发送当时的内容，非画布最新状态）。"
             "不传 refId 时，按轮次倒序分页列出各轮附件与提及的元信息（含 refId、文件名、类型、asset.id 等），支持用 query 搜索文件名或当轮描述，用 beforeMessageId 向前翻页；"
-            "传入 refId 时，分页读取对应文本附件或提及正文的原文，按返回的 nextOffset 续读（null 表示读完）。"
+            "传入 refId 读取当时的正文或节点信息，part=config 单独读取当时的节点配置 JSON。保持参数按 nextOffset 续读。"
         ),
         "parameters": {"type": "object", "properties": {
             "refId": {"type": "string"},
+            "part": {"type": "string", "enum": ["content", "config"]},
             "beforeMessageId": {"type": "string", "minLength": 1, "maxLength": 200},
             "query": {"type": "string", "minLength": 1, "maxLength": 200},
             "offset": {"type": "integer", "minimum": 0},
@@ -144,7 +148,7 @@ async def readCanvasTool(actions: AgentActions, state: dict, name: str, args: di
     if name == "readAsset":
         if not isinstance(args.get("assetId"), str):
             raise ValueError("assetId 无效")
-        result = await asyncio.to_thread(actions.readAsset, state, args["assetId"], args.get("mode", "metadata"))
+        result = await asyncio.to_thread(actions.readAsset, state, args["assetId"], args.get("mode", "metadata"), args.get("strategy", "detail"))
         if "imageView" in result:
             return result
         return {"asset": result, "mode": "metadata"}
@@ -161,25 +165,27 @@ async def readCanvasTool(actions: AgentActions, state: dict, name: str, args: di
         if type(offset) is not int or offset < 0 or offset > 100000:
             raise ValueError("画布读取偏移量无效")
         nodes = snapshot["nodes"][offset:offset + 100]
-        edges = snapshot["edges"][offset:offset + 100]
-        outputs = snapshot["outputs"][offset:offset + 100]
         nodeSummaries = []
         for node in nodes:
             nodeSummaries.append({
                 "id": node["id"], "type": node["type"],
                 "label": node["label"], "handles": node["handles"],
             })
-        nextOffset = None
-        if any(len(snapshot[key]) > offset + 100 for key in ("nodes", "edges", "outputs")):
-            nextOffset = offset + 100
-        return {
-            "canvas": snapshot["canvas"],
-            "nodes": nodeSummaries,
-            "edges": edges,
-            "outputs": outputs,
-            "offset": offset,
-            "nextOffset": nextOffset,
-        }
+        total = max(len(snapshot[key]) for key in ("nodes", "edges", "outputs"))
+        budget = toolPageBudget(state, actions.config)
+        # 三个列表共用一个游标，按同样的步长推进，避免跳过连线或输出。
+        count = min(100, max(1, total - offset))
+        while count:
+            end = offset + count
+            page = {
+                "canvas": snapshot["canvas"], "nodes": nodeSummaries[:count],
+                "edges": snapshot["edges"][offset:end], "outputs": snapshot["outputs"][offset:end],
+                "offset": offset, "nextOffset": end if end < total else None,
+            }
+            if toolResultBytes(page) <= budget:
+                return page
+            count //= 2
+        raise ApiError(413, "toolPageTooLarge", "单条画布概览超过读取预算，请按节点 ID 读取")
 
     if name == "readNodes":
         nodeIds = args.get("nodeIds")
@@ -193,13 +199,16 @@ async def readCanvasTool(actions: AgentActions, state: dict, name: str, args: di
             if nodeId in requested:
                 raise ValueError("节点 ID 不能重复")
             requested.add(nodeId)
-        nodes = []
-        found = set()
-        for node in snapshot["nodes"]:
-            if node["id"] in requested:
-                nodes.append(node)
-                found.add(node["id"])
-        return {"nodes": nodes, "missingIds": sorted(requested - found)}
+        offset = args.get("offset", 0)
+        if type(offset) is not int or offset < 0:
+            raise ValueError("节点读取偏移量无效")
+        nodes = sorted((node for node in snapshot["nodes"] if node["id"] in requested), key=lambda node: node["id"])
+        info = {"missingIds": sorted(requested - {node["id"] for node in nodes}), "revision": snapshot["canvas"]["revision"]}
+        result = {**info, "nodes": nodes}
+        budget = toolPageBudget(state, actions.config)
+        if not offset and toolResultBytes(result) <= budget:
+            return result
+        return textPage(info, json.dumps(nodes, ensure_ascii=False, sort_keys=True), offset, 16000, budget, "nodesJson")
 
     if name == "readDocument":
         nodeId = args.get("nodeId")

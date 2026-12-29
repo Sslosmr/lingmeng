@@ -42,6 +42,18 @@
 
 > 画布和 Agent 对话均为实机截图。示例插画预先制作后导入，视频由九幅分镜原画、对白字幕和环境声剪辑而成。上图展示素材组织与引用关系，未调用画布内的视频模型生成整段影片。
 
+## 换个会话，Agent 还能对照定稿审片吗？
+
+定稿时，创作者上传沈昭宁的[角色参考图](docs/images/cover.png)，请 Agent 长期记住她把竹筒背在右肩。几天后，创作者在同一项目里另开会话，只上传 [48 秒样片](docs/demo/deepWellPreview.mp4)，问「竹筒的位置和定稿一致吗？」
+
+- **上下文工程**　反复改分镜时，优先保留本轮要求、用户修正和画布写入回执。`@节点` 只带摘要，完整配置按需分页回读。在 13 个节点的样例中，引用目录缩小了 73.1%。
+- **项目长期记忆**　只有创作者明确要求长期保留，Agent 才会把设定写入项目记忆。新会话可按条目 ID 找回原话和定稿图。创作者可标记重要设定，也可归档和恢复旧约定。
+- **多模态审片**　Agent 可将定稿图与最多三帧画面一起比对，遇到疑点再按时间段精查。记录观察结论和实际帧时间后，后续对话无需反复发送同一组图片。
+
+人工核对样片时，第 8 秒和第 24 秒都能看到沈昭宁右肩后的竹筒。第 40 秒只有周景明入镜，**这一帧无法判断竹筒是否缺失**。
+
+[查看两轮对话示例、实现细节和验证范围](docs/agentFirstRound.md)
+
 ## 画布背后的三个工程问题
 
 | 问题 | 实现 | 深入阅读 |
@@ -106,6 +118,8 @@ uv run --no-sync --env-file .env python main.py
 | API、数据库与路由 | [app.py](app.py) · [routes.py](routes.py) · [models.py](models.py) |
 | 画布命令、版本和回执 | [canvas.py](canvas.py) · [commandExecutor.py](commandExecutor.py) · [mcpCanvas.py](mcpCanvas.py) |
 | Agent、计划和上下文 | [agentGraph.py](agentGraph.py) · [agentPlanning.py](agentPlanning.py) · [agentContext.py](agentContext.py) |
+| 项目记忆与来源 | [agentMemory.py](agentMemory.py) · [memoryIndex.py](memoryIndex.py) |
+| 参考图与视频抽帧 | [agentImages.py](agentImages.py) · [agentVideo.py](agentVideo.py) |
 | 分镜团队与权限 | [agentTeams.py](agentTeams.py) · [agentDelegation.py](agentDelegation.py) |
 | 检索、补查与引用 | [knowledge/retrieval.py](knowledge/retrieval.py) · [agentKnowledge.py](agentKnowledge.py) · [knowledge/citations.py](knowledge/citations.py) |
 | 媒体生成与恢复 | [generation.py](generation.py) · [taskPublisher.py](taskPublisher.py) · [worker.py](worker.py) · [generationExecution.py](generationExecution.py) |

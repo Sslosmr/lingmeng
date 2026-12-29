@@ -27,6 +27,69 @@ from knowledge.schemas import ReadInput, SearchInput
 from nodeModels import DataModel, Name, Utf8Text
 
 
+class AgentSearchInput(SearchInput):
+    question: Utf8Text | None = Field(
+        default=None, min_length=1, max_length=1000, exclude=True,
+        description="当前要核实的具体问题。换关键词追查同一要点时沿用原问题，仅用于判断检索进展。",
+    )
+
+
+def searchStalled(messages: list[AnyMessage]) -> bool:
+    """只看主图最近连续的同题检索。重启或摘要后从原回执重建，不累计额外调用。"""
+    rounds = []
+    scope = None
+    for index in range(len(messages) - 1, 0, -2):
+        reply = messages[index]
+        prompt = messages[index - 1]
+        if not isinstance(reply, ToolMessage) or reply.name not in {"searchKnowledge", "researchKnowledge"}:
+            break
+        if not isinstance(prompt, AIMessage) or len(prompt.tool_calls) != 1 or prompt.tool_calls[0]["id"] != reply.tool_call_id:
+            break
+        record = json.loads(reply.content)
+        if (record.get("error") or record.get("degradedReasons") or record.get("searchErrors")
+                or record.get("degradedSearches") or "knowledgeRevision" not in record
+                or (record.get("omittedCount") and not record.get("evidence"))):
+            break
+        args = prompt.tool_calls[0]["args"]
+        if reply.name == "searchKnowledge":
+            question = normalizeQuery(args.get("question") or "") or normalizeQuery(args["query"])
+            questions = ((question, "current", ()),)
+        else:
+            questions = tuple((normalizeQuery(item["question"]), item.get("versionScope", "current"), tuple(item.get("details", [])))
+                              for item in args["questions"])
+        current = (questions, tuple(sorted(args.get("documentIds") or [])), record["knowledgeRevision"])
+        if scope is not None and current != scope:
+            break
+        scope = current
+        rounds.append((reply, record))
+    if len(rounds) < 2:
+        return False
+
+    seen = {}
+    unchanged = 0
+    for reply, record in reversed(rounds):
+        # ACT: 普通检索按原文位置和已展示长度判断，无法代替语义核实；核查工具另看审阅覆盖。
+        progress = False
+        supported = None
+        if reply.name == "researchKnowledge" and record.get("reviewed"):
+            supported = set()
+            for item in record["coverage"]:
+                supported.update(item.get("evidenceIds", []))
+                for number in item["coveredDetails"]:
+                    detail = ("covered", item["questionId"], number)
+                    progress |= detail not in seen
+                    seen[detail] = 1
+        for item in record["evidence"]:
+            if supported is not None and item["evidenceId"] not in supported:
+                continue
+            span = (item["versionId"], item["locator"]["start"], item["locator"]["end"])
+            if len(item["content"]) > seen.get(span, 0):
+                seen[span] = len(item["content"])
+                progress = True
+        unchanged = 0 if progress else unchanged + 1
+    return unchanged >= 2
+
+
 class KnowledgeQuestion(DataModel):
     question: Utf8Text = Field(min_length=1, max_length=1000)
     searchQuery: Utf8Text = Field(default="", max_length=350)

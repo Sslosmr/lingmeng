@@ -408,6 +408,10 @@ class AgentService:
                         role = "tool"
                         toolName = message.name
                         toolCallId = message.tool_call_id
+                        if toolName == "readProjectMemory":
+                            receipt = json.loads(message.content)
+                            if receipt.get("memoryId") and not receipt.get("error"):
+                                toolArgs = {"memoryId": receipt["memoryId"]}
                     if role is None:
                         continue
                     content = message.content

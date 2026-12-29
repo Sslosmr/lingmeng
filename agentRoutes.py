@@ -17,7 +17,7 @@ from agentTeams import teamCatalog
 from routes import success
 from routes import committed
 from agentInputs import uploadText
-from agentMemory import MemoryCommand, MemorySettings, changeProjectMemory, readProjectMemory, setMemoryEnabled
+from agentMemory import MemoryCommand, MemoryEntryCommand, MemorySettings, changeProjectMemory, readEntrySource, readProjectMemory, setMemoryEnabled
 from apiErrors import ApiError, required
 from models import agentAttachments
 from nodes.director3dModel import DirectorModelRequest, completeDirectorTurn
@@ -43,6 +43,17 @@ def readMemory(projectId: UUID, request: Request, response: Response) -> dict:
 @router.put("/projects/{projectId}/agentMemory")
 def saveMemory(projectId: UUID, body: MemoryCommand, request: Request) -> JSONResponse:
     return committed(changeProjectMemory(request.app.state.commands, request.app.state.config.dataDirectory, projectId, body))
+
+
+@router.put("/projects/{projectId}/agentMemory/entries")
+def updateEntry(projectId: UUID, body: MemoryEntryCommand, request: Request) -> JSONResponse:
+    return committed(changeProjectMemory(request.app.state.commands, request.app.state.config.dataDirectory, projectId, body))
+
+
+@router.get("/projects/{projectId}/agentMemory/entries/{memoryId}/source")
+def entrySource(projectId: UUID, memoryId: UUID, request: Request, response: Response) -> dict:
+    response.headers["Cache-Control"] = "no-store"
+    return success({"source": readEntrySource(request.app.state.database, request.app.state.config.dataDirectory, projectId, memoryId)})
 
 
 @router.put("/projects/{projectId}/agentMemory/settings")
