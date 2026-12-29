@@ -1,6 +1,6 @@
 # 《深井焰痕》从分镜到成片
 
-[返回灵梦首页](../readme.md) · [本地部署](localSetup.md) · [观看 18 秒成片](demo/rainNight.mp4) · [下载 48 秒分镜预演](demo/deepWellPreview.mp4)
+[返回灵梦首页](../readme.md) · [本地部署](localSetup.md) · [下载 18 秒成片](demo/rainNight.mp4?raw=1) · [下载 48 秒分镜预演](demo/deepWellPreview.mp4?raw=1)
 
 ![灵梦《深井焰痕》第一幕第二场概念封面，沈昭宁在雨夜望向井架](images/cover.png)
 
@@ -55,7 +55,7 @@
 
 ## 从分镜预演到有声成片
 
-[观看 18 秒成片](demo/rainNight.mp4) · [对照未剪的双人镜头](demo/reviewCut.mp4) · [查看跨会话审片记录](filmReview.md)
+[下载 18 秒成片](demo/rainNight.mp4?raw=1) · [对照未剪的双人镜头](demo/reviewCut.mp4?raw=1) · [查看跨会话审片记录](filmReview.md)
 
 同一场戏，48 秒的预演用来排镜头、看节奏，18 秒的短片把冲突集中在两句对白上。
 

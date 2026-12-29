@@ -22,15 +22,15 @@
 本仓库实现 **FastAPI 业务后端和 LangGraph 创作 Agent**。配套前端 [lingmengWeb](https://github.com/Sslosmr/lingmengWeb) 基于 [ToonFlow](https://github.com/HBAI-Ltd/Toonflow-app) 二次开发，复用其 Vue Flow 画布和节点插件。八类节点覆盖文本、图片、音频、视频、图像生成、音频生成、视频生成和 3D 导演台。
 
 <p align="center">
-  <a href="docs/demo/rainNight.mp4"><img src="docs/images/rainNight.gif" width="840" alt="《深井焰痕》片段。沈昭宁护着竹筒，周景明抬眼，雷光照亮井架。点击查看有声成片"></a>
+  <a href="docs/demo/rainNight.mp4?raw=1"><img src="docs/images/rainNight.gif" width="840" alt="《深井焰痕》片段。沈昭宁护着竹筒，周景明抬眼，雷光照亮井架。点击下载有声成片"></a>
 </p>
 <p align="center">
-  <strong>《深井焰痕》· 雨夜下井</strong>　<a href="docs/demo/rainNight.mp4">▶ 观看 18 秒有声成片</a>　·　<a href="docs/filmReview.md">看 Agent 找出穿帮</a>
+  <strong>《深井焰痕》· 雨夜下井</strong>　<a href="docs/demo/rainNight.mp4?raw=1">下载 18 秒有声成片（1080p）</a>　·　<a href="docs/filmReview.md">看 Agent 找出穿帮</a>
 </p>
 
 “没有铁风门上的痕迹，谁肯拆封条？”周景明抬起头。“那就今晚，亲自下井。”
 
-这两句对白改写自[剧本原文](docs/demo/sceneScript.md)。我们用 MiniMax H3 Max 从分镜原画生成动态镜头，由 Agent 查找穿帮，再人工选择切点。[对照 15 秒原始样片](docs/demo/reviewCut.mp4)
+这两句对白改写自[剧本原文](docs/demo/sceneScript.md)。我们用 MiniMax H3 Max 从分镜原画生成动态镜头，由 Agent 查找穿帮，再人工选择切点。[对照 15 秒原始样片](docs/demo/reviewCut.mp4?raw=1)
 
 ## 一场雨夜戏，怎样拆成九个镜头
 
@@ -42,7 +42,7 @@
 
 <p align="center">
   <strong>《深井焰痕》</strong>　24 个节点 · 31 条连线 · 9 个镜头　
-  <a href="docs/demo/deepWellPreview.mp4">下载 48 秒分镜预演</a>
+  <a href="docs/demo/deepWellPreview.mp4?raw=1">下载 48 秒分镜预演</a>
 </p>
 
 | 从剧本中找依据 | 用角色和场景保持连续性 |
@@ -66,13 +66,13 @@
 
 ### 审片实测 · 转身时，竹筒多了一只
 
-第一个会话只上传[沈昭宁定稿图](docs/images/shenZhaoning.png)。第二个会话只上传[雨夜样片](docs/demo/reviewCut.mp4)，没有提示穿帮位置。DeepSeek Flash 从项目记忆找回原图，在 **11.67 秒**看到了两只竹筒。继续追问剪辑点时，没有重传附件，模型又在 **9.25 秒**看到了同一问题。
+第一个会话只上传[沈昭宁定稿图](docs/images/shenZhaoning.png)。第二个会话只上传[雨夜样片](docs/demo/reviewCut.mp4?raw=1)，没有提示穿帮位置。DeepSeek Flash 从项目记忆找回原图，在 **11.67 秒**看到了两只竹筒。继续追问剪辑点时，没有重传附件，模型又在 **9.25 秒**看到了同一问题。
 
-[![跨会话审片实测回放。保存定稿、跨会话找回原图、概览、联合精查、追问切点与人工剪辑](docs/images/filmReview.gif)](docs/demo/filmReview.mp4)
+[![跨会话审片实测回放。保存定稿、跨会话找回原图、概览、联合精查、追问切点与人工剪辑](docs/images/filmReview.gif)](docs/demo/filmReview.mp4?raw=1)
 
 我们在原片 8.25 秒切到井架空镜，13.00 秒接回沈昭宁。对白保留下来，转身时多出的竹筒也避开了。回放根据真实运行记录和采样帧剪辑，时间经过压缩。
 
-[观看 30 秒审片回放](docs/demo/filmReview.mp4) · [核对原始帧、对话与工具记录](docs/filmReview.md) · [观看剪辑成片](docs/demo/rainNight.mp4)
+[下载 30 秒审片回放](docs/demo/filmReview.mp4?raw=1) · [核对原始帧、对话与工具记录](docs/filmReview.md) · [下载剪辑成片](docs/demo/rainNight.mp4?raw=1)
 
 ## 画布背后的三个工程问题
 
@@ -90,7 +90,7 @@
 
 同样是停下来，后续操作取决于运行状态。等待回答或媒体结果时可以继续原任务，用户手动停止后可在同一会话另起一轮。演示中的图片任务在排队时取消，左侧使用案例原画。
 
-[查看四组运行记录和静态图](docs/agentRecovery.md) · [下载 36 秒高清回放](docs/demo/agentRecovery.mp4)
+[查看四组运行记录和静态图](docs/agentRecovery.md) · [下载 36 秒高清回放](docs/demo/agentRecovery.mp4?raw=1)
 
 ## 系统架构
 

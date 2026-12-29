@@ -1,6 +1,6 @@
 # 跨会话审片 · 竹筒从什么时候变成了两只？
 
-[返回灵梦首页](../readme.md) · [观看 30 秒回放](demo/filmReview.mp4) · [原始样片](demo/reviewCut.mp4) · [剪辑成片](demo/rainNight.mp4)
+[返回灵梦首页](../readme.md) · [下载 30 秒回放](demo/filmReview.mp4?raw=1) · [原始样片](demo/reviewCut.mp4?raw=1) · [剪辑成片](demo/rainNight.mp4?raw=1)
 
 沈昭宁的[角色定稿图](images/shenZhaoning.png)画了不同角度的同一套服装。背面视图里，斗篷上只有一只漆竹筒。转身那几秒，模型生成的视频里却出现了两只。
 
@@ -48,7 +48,7 @@ Agent 调用 `readProjectMemory` 取回上个会话的原话和素材 ID。第�
 
 > 9.25 秒的双筒已经穿帮，因此应从 9.25 秒之前避开。
 
-**人工剪辑**　保留两人的原声对白，在原片 8.25 秒切出，插入约 4.92 秒的井架空镜，在原片 13.00 秒接回人物。片头另加铜阀特写，剪成 [18 秒短片](demo/rainNight.mp4)。Agent 负责审片，人工选取片段，使用 FFmpeg 完成剪辑。
+**人工剪辑**　保留两人的原声对白，在原片 8.25 秒切出，插入约 4.92 秒的井架空镜，在原片 13.00 秒接回人物。片头另加铜阀特写，剪成 [18 秒短片](demo/rainNight.mp4?raw=1)。Agent 负责审片，人工选取片段，使用 FFmpeg 完成剪辑。
 
 ## 如何核对这次运行
 
@@ -64,6 +64,6 @@ Agent 调用 `readProjectMemory` 取回上个会话的原话和素材 ID。第�
 
 从 LangGraph 检查点的 `imageInputs` 可以核对，首次审片最后一轮实际送入了定稿原图和 11.67、13.00、14.33 秒的三帧画面。模型依据图片和抽帧作答，未听取音轨。一次案例无法代表所有视频的检出率。
 
-使用同一份[定稿图](images/shenZhaoning.png)和[原始样片](demo/reviewCut.mp4)可按上述顺序复现。先按[本地部署](localSetup.md)配置支持图片的模型、FFmpeg 和 FFprobe，启用项目记忆。不同运行的选帧、重试和回答可能不同。
+使用同一份[定稿图](images/shenZhaoning.png)和[原始样片](demo/reviewCut.mp4?raw=1)可按上述顺序复现。先按[本地部署](localSetup.md)配置支持图片的模型、FFmpeg 和 FFprobe，启用项目记忆。不同运行的选帧、重试和回答可能不同。
 
 [项目记忆](../agentMemory.py) · [上下文装配](../agentContext.py) · [图像输入记录](../agentImages.py) · [视频抽帧](../agentVideo.py)

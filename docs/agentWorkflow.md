@@ -50,7 +50,7 @@
 
 ## 4. 何时停下来，怎样恢复
 
-[查看《深井焰痕》第 09 镜的四种中断和恢复记录](agentRecovery.md) · [下载 36 秒回放](demo/agentRecovery.mp4)
+[查看《深井焰痕》第 09 镜的四种中断和恢复记录](agentRecovery.md) · [下载 36 秒回放](demo/agentRecovery.mp4?raw=1)
 
 | 触发条件 | 接下来会发生什么 |
 | --- | --- |

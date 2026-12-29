@@ -1,12 +1,12 @@
 # Agent 中断与恢复
 
-[返回灵梦首页](../readme.md) · [查看执行流程](agentWorkflow.md) · [下载 36 秒回放](demo/agentRecovery.mp4) · [打开矢量图](images/agentRecovery.svg)
+[返回灵梦首页](../readme.md) · [查看执行流程](agentWorkflow.md) · [下载 36 秒回放](demo/agentRecovery.mp4?raw=1) · [打开矢量图](images/agentRecovery.svg)
 
 《深井焰痕》的最后三秒，镜头应当留在井架顶灯，还是切入井下？围绕第 09 镜，我们分别让 Agent 等待创作者的回答、等待媒体任务、响应手动停止，并在写入画布后经历服务中断。
 
 [![四种情形的中断状态、恢复操作和实际结果](images/agentRecovery.png)](images/agentRecovery.png)
 
-[播放运行回放 GIF](images/agentRecovery.gif) · [下载 1080p MP4](demo/agentRecovery.mp4)
+[播放运行回放 GIF](images/agentRecovery.gif) · [下载 1080p MP4](demo/agentRecovery.mp4?raw=1)
 
 **如何读这段回放**　四段演示取自独立环境里真实的 API 调用和运行回执。每段用 9 秒展示三次观察，时间经过压缩，部分文案作了节选。画面左侧沿用案例原画，右侧按回执重排。短编号取自实际 ID 的前 8 位。下文的按钮名对应前端入口，演示通过接口执行。
 
