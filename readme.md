@@ -12,6 +12,7 @@
   <a href="docs/deepWell.md">案例演示</a>　·　
   <a href="docs/architecture.md">系统架构</a>　·　
   <a href="docs/agentWorkflow.md">Agent 执行</a>　·　
+  <a href="docs/agentRecovery.md">中断恢复</a>　·　
   <a href="docs/ragEvaluation.md">RAG 评测</a>
 </p>
 
@@ -48,6 +49,16 @@
 | 多个角色如何一起写分镜？ | 主 Agent 担任导演。独立场次并行委派给编剧，审阅者核对连续性，导演将问题镜头交回返修。 | [规划、上下文和委派](docs/agentWorkflow.md) |
 | 设定改版后，旧回答还能查证吗？ | 新检索过滤生效版本。回答中的短标记绑定到已交付的证据，旧引用保留原文版本和位置。 | [检索设计与错配案例](docs/ragEvaluation.md) |
 | 生成前要确认，断线后如何继续？ | LangGraph 保存会话检查点，写工具用稳定命令 ID 查回执。生成任务与 Outbox 一起提交，Worker 分步执行。 | [命令、事件和任务恢复](docs/architecture.md) |
+
+## Agent 中断与恢复
+
+在第 09 镜「井灯未熄」里，Agent 已经建好旁白节点，服务却在回答前中断。重启后，创作者继续原任务，拿到了三句旁白。**画布版本保持为 2，节点仍然只有一个。**
+
+[![按真实 API 运行记录重排的 36 秒回放，依次演示模型提问、媒体等待、手动停止和意外中断](docs/images/agentRecovery.gif)](docs/agentRecovery.md)
+
+同样是停下来，后续操作取决于运行状态。等待回答或媒体结果时可以继续原任务，用户手动停止后可在同一会话另起一轮。演示中的图片任务在排队时取消，左侧使用案例原画。
+
+[查看四组运行记录和静态图](docs/agentRecovery.md) · [下载 36 秒高清回放](docs/demo/agentRecovery.mp4)
 
 ## 系统架构
 

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="figureTitle description" lang="zh-CN">
+<title id="figureTitle">灵梦 · Agent 中断与恢复</title><desc id="description">《深井焰痕》第九镜的四次实际运行。等待回答和媒体任务可继续，主动停止终结当前运行，服务重启后可手动从检查点继续。编号为实际运行 ID 的前八位。</desc>
+<defs>
+<linearGradient id="base" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#151D21"/><stop offset="0.64" stop-color="#10171B"/><stop offset="1" stop-color="#10181D"/></linearGradient>
+<linearGradient id="bronze" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#352A20"/><stop offset="1" stop-color="#241F1C"/></linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#182D32"/><stop offset="1" stop-color="#162329"/></linearGradient>
+<pattern id="dots" width="27" height="27" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.05" fill="#88A6AE" opacity=".11"/></pattern>
+</defs>
+<g id="background">
+<rect x="0" y="0" width="1920" height="1080" rx="0" fill="url(#base)" stroke="none" stroke-width="1.7"/>
+<rect x="0" y="146" width="1920" height="934" rx="0" fill="url(#dots)" stroke="none" stroke-width="1.7"/>
+</g>
+<g id="heading">
+<g transform="translate(62 43) scale(.443)"><g transform="translate(0 0) scale(1.24)"><path fill="#D9822B" fill-rule="evenodd" d="M33 13.2 C47.8 19.1 57.2 15.9 73 22.3 C83.1 26.4 88.1 32.5 91.6 39.2 Q92.9 41.9 95.7 39.4 C101.6 34.1 106.2 30.9 112.7 32.7 Q116.5 31.2 121.7 30.8 C111.3 36 109.5 44.8 102.4 53.1 C111.8 57.5 115.7 67.8 119.1 84.3 C113.2 71.6 101.2 67.4 87.2 63.4 C68 75.3 42.5 80.3 25.2 101.9 C20.9 107.3 22.6 108.1 27.1 108.1 H79.5 C85.6 108.1 89.6 103.6 89.6 97.7 V78.3 Q89.6 73.1 97 69.6 V98.3 C97 108.1 89.9 115.3 79.4 115.3 H24.2 C14.3 115.3 6.7 108.2 6.7 97.9 V42.7 C6.7 32.1 14 24.8 24.3 24.8 H49.8 C44.8 21.3 37.4 18.1 33 13.2 Z M24.3 32 C18.2 32 14 36.6 14 42.7 V94.8 Q14 101.6 21.7 97.6 C30.8 93.1 41.3 80.8 54.1 74 C39.4 75.4 26.5 78.3 16.1 84.1 C35.5 68.6 65.6 70.1 74.5 54.8 C63.8 51.2 62.2 40 55.4 32 Z M58.7 25.9 C70.2 31.2 77.2 40.9 80.7 49.1 C79.6 38.9 73.9 30.5 58.7 25.9 Z"/><circle cx="32" cy="46.8" r="9.75" fill="#D9822B"/></g><g transform="translate(184 16) scale(1.03)"><g fill="#F5EFE2"><path d="M11 6.4 H75.2 L80.1 1.9 91.2 9.1 87 12.4 V43.3 L77 46.1 V41.5 H11.7 L9.7 37.4 H77 V26.1 H16.1 L14.1 22 H77 V10.5 H13 Z M44.8 44.2 L58.6 46.4 55.3 49.9 C53.1 75.7 38.5 91.3 2.3 97.6 L1.6 95.1 C31 85.4 44.1 70.1 44.8 44.2 Z M52.3 48.5 C58.5 70.8 76.7 82.3 98.9 85.7 L98.8 87.5 Q92 89.8 89.6 96.4 Q59 86.8 50.8 53.4 Z M21.7 50.9 C26.7 61.6 23.7 72.7 15.7 74.2 C9 75.5 6.6 68.7 12.3 65.2 Q19.2 61.1 19.6 51.2 Z M78.7 49.1 L91.3 56.4 86.3 57.2 Q77.6 63 65.6 67 L64 64.8 Q73.2 58.3 78.7 49.1 Z"/><path transform="translate(112 0)" d="M22.2 1.8 L34.4 4.3 31.1 6.9 V46 L22.2 48.3 Z M2.2 15.7 H34.9 L40 9.4 47.5 16.5 V19.6 H4.1 Z M20.8 17.6 L28.5 19.6 Q19.7 38.6 1.6 48.9 L.45 46.8 Q14.7 33 20.8 17.6 Z M30 23 C39.4 24.1 48 28.3 46.2 34.8 Q44.5 40 39.7 36 Q35.7 29 29.1 24.7 Z M66.9 1.4 L79.4 4.1 76.1 7 V45.9 L66.9 48.1 Z M51.2 15.7 H84.7 L90.4 8.8 99.5 16.9 V19.6 H53 Z M65.4 18.6 L72.6 20 Q63.8 35.6 47.6 42.8 L46.2 41 Q59 31.5 65.4 18.6 Z M75 18.1 Q83.3 32 100.1 36 L99.9 37.9 Q94.4 39.3 91.7 45.5 Q78.6 37.5 73.4 19.1 Z M38.5 44 L50.6 48.1 47.1 49.7 42.1 55.1 H71.5 L77.7 50.3 88.5 58.1 83.9 60.9 Q62.5 91.5 8.2 98.3 L7.4 96.1 Q54.3 85.1 71.4 59.2 H37.9 Q24.1 70.3 5.6 76 L4.5 73.9 Q27.3 60.8 39.3 43.1 Z M31.8 66.3 C42.5 66.5 50.8 69.5 48.8 74.9 Q47.2 80 42.5 76.5 Q37.2 70.7 31.1 68.1 Z"/></g></g><g transform="translate(188 124) scale(1.295)"><path fill="none" stroke="#F5EFE2" stroke-width="2.05" stroke-linejoin="round" d="M1 0 V15 H11 M21 0 V16 M32 16 V1 L44 15 V0 M68 3.5 A7.6 7.6 0 1 0 68.1 12.8 V8.8 H62 M79 16 V.8 L86.1 11.9 93.2 .8 V16 M115 1 H104 V15 H115 M104 8 H113 M125 16 V1 L137 15 V0 M161 3.5 A7.6 7.6 0 1 0 161.1 12.8 V8.8 H155"/></g></g>
+<path d="M275 48 V110" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="312" y="103" font-family="STZhongsong, Songti SC, Noto Serif CJK SC, serif" font-size="56" font-weight="400" fill="#F7F2E8" text-anchor="start">Agent 中断与恢复</text>
+<text x="1508" y="91" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="400" fill="#A2B4BB" text-anchor="end">EXECUTION  /  RECOVERY</text>
+<path d="M1540 56V104" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1848" y="93" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="500" fill="#FFB467" text-anchor="end">《深井焰痕》 · 第 09 镜</text>
+<path d="M72 147H1848" fill="none" stroke="#35454D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 147H240" fill="none" stroke="#FFB467" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M72 141v12" fill="none" stroke="#FFB467" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1848 141v12" fill="none" stroke="#738A96" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="columnHeads">
+<text x="86" y="219" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="500" fill="#C1CED1" text-anchor="start">场景与运行编号</text>
+<text x="503" y="219" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="500" fill="#C1CED1" text-anchor="start">中断时的状态</text>
+<text x="969" y="219" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="500" fill="#C1CED1" text-anchor="start">操作与恢复条件</text>
+<text x="1460" y="219" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="500" fill="#C1CED1" text-anchor="start">实际结果</text>
+</g>
+<g id="ask">
+<rect x="72" y="247" width="1776" height="171" rx="15" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<rect x="103" y="296" width="74" height="74" rx="20" fill="#1B2E33" stroke="none" stroke-width="1.7"/>
+<g transform="translate(118 311) scale(1.8333333333333333)"><path d="M5 3H19Q22 3 22 6V15Q22 18 19 18H11L5 22V18Q2 18 2 15V6Q2 3 5 3 M7 9h10M7 13h6" fill="none" stroke="#71D1CE" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="203" y="329" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#F7F2E8" text-anchor="start">模型提问</text>
+<text x="204" y="371" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="400" fill="#A2B4BB" text-anchor="start">RUN 178ddba8</text>
+<path d="M425 287v92" fill="none" stroke="#35454D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M468 305v58" fill="none" stroke="#FFB467" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="503" y="329" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#FFB467" text-anchor="start">等用户选定结尾</text>
+<text x="504" y="371" font-family="Consolas, Menlo, monospace" font-size="22.5" font-weight="400" fill="#C1CED1" text-anchor="start">askUser   /   waiting</text>
+<path d="M851 333H902" fill="none" stroke="#799099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(908 333) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#799099"/>
+<text x="969" y="329" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#F7F2E8" text-anchor="start">答复「留在井架顶灯」</text>
+<text x="969" y="371" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">用原问题的 waitId 提交答复</text>
+<path d="M1346 333H1397" fill="none" stroke="#71D1CE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1403 333) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#71D1CE"/>
+<text x="1460" y="329" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#71D1CE" text-anchor="start">原任务完成</text>
+<text x="1460" y="371" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">镜头留在地面，只听雨声</text>
+</g>
+<g id="job">
+<rect x="72" y="442" width="1776" height="171" rx="15" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<rect x="103" y="491" width="74" height="74" rx="20" fill="#1B2E33" stroke="none" stroke-width="1.7"/>
+<g transform="translate(118 506) scale(1.8333333333333333)"><path d="M4 5h8 M4 10h4M4 15h2M16 8a7 7 0 1 1-.001 0 M16 12v3l2 1" fill="none" stroke="#71D1CE" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="203" y="524" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#F7F2E8" text-anchor="start">媒体等待</text>
+<text x="204" y="566" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="400" fill="#A2B4BB" text-anchor="start">RUN 105609fd</text>
+<path d="M425 482v92" fill="none" stroke="#35454D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M468 500v58" fill="none" stroke="#FFB467" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="503" y="524" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#FFB467" text-anchor="start">图片任务仍在排队</text>
+<text x="504" y="566" font-family="Consolas, Menlo, monospace" font-size="22.5" font-weight="400" fill="#C1CED1" text-anchor="start">waitForJobs   /   waiting</text>
+<path d="M851 528H902" fill="none" stroke="#799099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(908 528) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#799099"/>
+<text x="969" y="524" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#F7F2E8" text-anchor="start">取消排队任务，再查询</text>
+<text x="969" y="566" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">未到终态时，查询后仍会等待</text>
+<path d="M1346 528H1397" fill="none" stroke="#71D1CE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1403 528) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#71D1CE"/>
+<text x="1460" y="524" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#71D1CE" text-anchor="start">原任务报告取消</text>
+<text x="1460" y="566" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">没有生成素材，也未再次提交</text>
+</g>
+<g id="stop">
+<rect x="72" y="637" width="1776" height="171" rx="15" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<rect x="103" y="686" width="74" height="74" rx="20" fill="#302629" stroke="none" stroke-width="1.7"/>
+<g transform="translate(118 701) scale(1.8333333333333333)"><path d="M12 2a10 10 0 1 1-.001 0 M8.5 8.5h7v7h-7z" fill="none" stroke="#F7A391" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="203" y="719" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#F7F2E8" text-anchor="start">手动停止</text>
+<text x="204" y="761" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="400" fill="#A2B4BB" text-anchor="start">RUN fcf8acc0</text>
+<path d="M425 677v92" fill="none" stroke="#35454D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M468 695v58" fill="none" stroke="#F7A391" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="503" y="719" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#F7A391" text-anchor="start">用户点击「停止」</text>
+<text x="504" y="761" font-family="Consolas, Menlo, monospace" font-size="22.5" font-weight="400" fill="#C1CED1" text-anchor="start">stop   /   cancelled</text>
+<path d="M851 723H902" fill="none" stroke="#799099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(908 723) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#799099"/>
+<text x="969" y="719" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#F7F2E8" text-anchor="start">尝试继续原任务</text>
+<text x="969" y="761" font-family="Consolas, Menlo, monospace" font-size="21.5" font-weight="400" fill="#C1CED1" text-anchor="start">HTTP 409   /   runNotResumable</text>
+<path d="M1346 723H1397" fill="none" stroke="#A8C6EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1403 723) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#A8C6EB"/>
+<text x="1460" y="719" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#A8C6EB" text-anchor="start">同一会话另起一轮</text>
+<text x="1460" y="761" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">新任务 ff1db2e0 写完空镜</text>
+</g>
+<g id="recover">
+<rect x="72" y="832" width="1776" height="171" rx="15" fill="#172127" stroke="#35454D" stroke-width="1.7"/>
+<rect x="103" y="881" width="74" height="74" rx="20" fill="#1B2E33" stroke="none" stroke-width="1.7"/>
+<g transform="translate(118 896) scale(1.8333333333333333)"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8 M9 15l2.4 2.4L17 12" fill="none" stroke="#71D1CE" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="203" y="914" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="32" font-weight="700" fill="#F7F2E8" text-anchor="start">意外中断</text>
+<text x="204" y="956" font-family="Consolas, Menlo, monospace" font-size="23" font-weight="400" fill="#A2B4BB" text-anchor="start">RUN 8799f87c</text>
+<path d="M425 872v92" fill="none" stroke="#35454D" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M468 890v58" fill="none" stroke="#FFB467" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="503" y="914" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#FFB467" text-anchor="start">写入后服务中断</text>
+<text x="504" y="956" font-family="Consolas, Menlo, monospace" font-size="22.5" font-weight="400" fill="#C1CED1" text-anchor="start">running   →   paused</text>
+<path d="M851 918H902" fill="none" stroke="#799099" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(908 918) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#799099"/>
+<text x="969" y="914" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#F7F2E8" text-anchor="start">重启后点击「继续任务」</text>
+<text x="969" y="956" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">从 LangGraph 检查点继续</text>
+<path d="M1346 918H1397" fill="none" stroke="#71D1CE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path transform="translate(1403 918) rotate(0)" d="M0 0 L-13 -7.0200000000000005 L-13 7.0200000000000005 Z" fill="#71D1CE"/>
+<text x="1460" y="914" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="29" font-weight="600" fill="#71D1CE" text-anchor="start">原任务写完三句旁白</text>
+<text x="1460" y="956" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23.5" font-weight="400" fill="#C1CED1" text-anchor="start">画布仍为版本 2，节点仍为 1 个</text>
+</g>
+</svg>

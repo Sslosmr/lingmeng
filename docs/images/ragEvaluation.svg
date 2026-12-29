@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="figureTitle description" lang="zh-CN">
-<title id="figureTitle">灵梦 · RAG 评测</title><desc id="description">三个中文影视项目共 100 题。单次检索 60 题按题平均，RRF 证据 Recall@5 为 91.79%。深井焰痕的 14 道多证据题中，最终引用覆盖从 56 项到 60 项再到 72 项，分母为 75 项必要事实。12 月 25 日完成 55 道 Agent 题，602 张引用卡全部可回读。</desc>
+<title id="figureTitle">灵梦 · RAG 评测</title><desc id="description">三个中文影视项目共 100 题。单次检索 60 题按题平均，RRF 证据 Recall@5 为 91.79%。深井焰痕的 14 道多证据题中，最终引用覆盖从 56 项到 60 项再到 72 项，分母为 75 项必要事实。各列依次对应基线、拆题与定向补查、短引用绑定。末轮完成 55 道 Agent 题，602 张引用卡全部可回读。</desc>
 <defs>
 <linearGradient id="base" x1="0" y1="0" x2="0.85" y2="1"><stop stop-color="#151D21"/><stop offset="0.64" stop-color="#10171B"/><stop offset="1" stop-color="#10181D"/></linearGradient>
 <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#352A20"/><stop offset="1" stop-color="#241F1C"/></linearGradient>
@@ -80,9 +80,9 @@
 <text x="1067" y="501.5" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="400" fill="#A2B4BB" text-anchor="end">90%</text>
 <path d="M1088 418H1805" fill="none" stroke="#394850" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
 <text x="1067" y="425" font-family="Consolas, Menlo, monospace" font-size="22" font-weight="400" fill="#A2B4BB" text-anchor="end">100%</text>
-<text x="1153" y="696" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="middle">11 月基线</text>
-<text x="1447" y="696" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="middle">12 月 17 日</text>
-<text x="1741" y="696" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#C1CED1" text-anchor="middle">12 月 25 日</text>
+<text x="1153" y="696" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="600" fill="#F7F2E8" text-anchor="middle">基线</text>
+<text x="1447" y="696" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="600" fill="#F7F2E8" text-anchor="middle">拆题与定向补查</text>
+<text x="1741" y="696" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="24" font-weight="600" fill="#F7F2E8" text-anchor="middle">短引用绑定</text>
 <path d="M1153 479.2L1447 469.00000000000006L1741 428.2" fill="none" stroke="#71D1CE" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="1153" cy="479.2" r="7.8" fill="#71D1CE" stroke="#172127" stroke-width="2.3"/>
 <rect x="1125.5" y="439.2" width="55" height="28" rx="0" fill="#151F25" stroke="none" stroke-width="1.7"/>
@@ -106,7 +106,6 @@
 </g>
 <g id="agentResults">
 <text x="73" y="788" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="30" font-weight="700" fill="#F7F2E8" text-anchor="start">Agent 执行与引用</text>
-<text x="1848" y="787" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="400" fill="#A2B4BB" text-anchor="end">11 月基线    →    12 月 17 日    →    12 月 25 日</text>
 <path d="M72 813H1848" fill="none" stroke="#35454D" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="74" y="862" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" font-size="26" font-weight="600" fill="#F7F2E8" text-anchor="start">流程完成率</text>
 <text x="72" y="928" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" fill="#FFB467" text-anchor="start">96.49%</text>
