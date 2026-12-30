@@ -4,8 +4,8 @@ import sys
 import uvicorn
 from pydantic import ValidationError
 
-from app import createApp
-from config import readConfig
+from lingmeng.app import createApp
+from lingmeng.config import readConfig
 
 
 def main() -> None:

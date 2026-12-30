@@ -1,7 +1,7 @@
 from alembic import context
 
-from config import readConfig
-from database import createDatabase
+from lingmeng.config import readConfig
+from lingmeng.database import createDatabase
 
 
 config = readConfig()

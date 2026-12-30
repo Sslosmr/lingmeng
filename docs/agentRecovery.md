@@ -63,7 +63,7 @@
 
 ## 从代码追踪一次恢复
 
-- [主图与中断](../agentGraph.py)调用 `interrupt` 交出控制权，等待回答、生成批准或指定任务的终态。
-- [会话服务](../agentService.py)按会话 ID 读取 LangGraph 检查点，按运行 ID 核对当前状态。重启时把尚在执行的运行标成暂停。恢复请求另有 `requestId`，处理重发时会核对先前接收的请求。
-- [写入工具](../agentActions.py)依据运行和工具调用标识生成稳定的命令 ID。[命令执行器](../commandExecutor.py)保存业务结果与回执，减少恢复时重复写入的风险。
-- [生成服务](../generation.py)管理媒体任务的版本与取消条件，和[对话运行接口](../agentRoutes.py)分别维护状态。
+- [主图与中断](../lingmeng/agent/agentGraph.py)调用 `interrupt` 交出控制权，等待回答、生成批准或指定任务的终态。
+- [会话服务](../lingmeng/agent/agentService.py)按会话 ID 读取 LangGraph 检查点，按运行 ID 核对当前状态。重启时把尚在执行的运行标成暂停。恢复请求另有 `requestId`，处理重发时会核对先前接收的请求。
+- [写入工具](../lingmeng/agent/agentActions.py)依据运行和工具调用标识生成稳定的命令 ID。[命令执行器](../lingmeng/canvas/commandExecutor.py)保存业务结果与回执，减少恢复时重复写入的风险。
+- [生成服务](../lingmeng/generation/generation.py)管理媒体任务的版本与取消条件，和[对话运行接口](../lingmeng/agent/agentRoutes.py)分别维护状态。

@@ -11,18 +11,18 @@ import logging
 from aio_pika import IncomingMessage
 from pydantic import ValidationError
 
-from config import readConfig
-from database import createDatabase, requireSchema
-from generationExecution import GenerationExecution
-from generationState import ClaimedStep, ProblemKind, StepResult
-from media import ImageProvider, MediaError
-from videoProvider import VideoProvider
-from audioProvider import AudioProvider
-from audioModel import listSpeechModels, speechConnectionId
-from speechProvider import SpeechProvider
-from schemas import StepMessage
-from taskOutbox import blockMessage
-from taskQueue import openQueue
+from lingmeng.config import readConfig
+from lingmeng.database import createDatabase, requireSchema
+from lingmeng.generation.generationExecution import GenerationExecution
+from lingmeng.generation.generationState import ClaimedStep, ProblemKind, StepResult
+from lingmeng.media.media import ImageProvider, MediaError
+from lingmeng.media.videoProvider import VideoProvider
+from lingmeng.media.audioProvider import AudioProvider
+from lingmeng.media.audioModel import listSpeechModels, speechConnectionId
+from lingmeng.media.speechProvider import SpeechProvider
+from lingmeng.schemas import StepMessage
+from lingmeng.generation.taskOutbox import blockMessage
+from lingmeng.generation.taskQueue import openQueue
 
 
 MediaProvider = ImageProvider | VideoProvider | AudioProvider | SpeechProvider

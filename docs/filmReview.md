@@ -66,4 +66,4 @@ Agent 调用 `readProjectMemory` 取回上个会话的原话和素材 ID。第�
 
 使用同一份[定稿图](images/shenZhaoning.png)和[原始样片](demo/reviewCut.mp4?raw=1)可按上述顺序复现。先按[本地部署](localSetup.md)配置支持图片的模型、FFmpeg 和 FFprobe，启用项目记忆。不同运行的选帧、重试和回答可能不同。
 
-[项目记忆](../agentMemory.py) · [上下文装配](../agentContext.py) · [图像输入记录](../agentImages.py) · [视频抽帧](../agentVideo.py)
+[项目记忆](../lingmeng/agent/agentMemory.py) · [上下文装配](../lingmeng/agent/agentContext.py) · [图像输入记录](../lingmeng/agent/agentImages.py) · [视频抽帧](../lingmeng/agent/agentVideo.py)

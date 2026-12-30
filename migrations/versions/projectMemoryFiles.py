@@ -3,8 +3,8 @@
 from alembic import op
 from sqlalchemy import text
 
-from agentMemory import memoryPath, writeMemoryFile
-from config import readConfig
+from lingmeng.agent.agentMemory import memoryPath, writeMemoryFile
+from lingmeng.config import readConfig
 
 
 revision = "projectMemoryFiles"

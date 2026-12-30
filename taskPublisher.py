@@ -13,11 +13,11 @@ from aio_pika.abc import AbstractExchange
 from pamqp.commands import Basic
 from sqlalchemy.engine import Engine
 
-from config import readConfig
-from database import createDatabase, requireSchema
-from generationExecution import GenerationExecution
-from taskOutbox import claimOutbox, markPublished
-from taskQueue import openQueue
+from lingmeng.config import readConfig
+from lingmeng.database import createDatabase, requireSchema
+from lingmeng.generation.generationExecution import GenerationExecution
+from lingmeng.generation.taskOutbox import claimOutbox, markPublished
+from lingmeng.generation.taskQueue import openQueue
 
 
 async def publishStep(engine: Engine, exchange: AbstractExchange, row: dict) -> None:

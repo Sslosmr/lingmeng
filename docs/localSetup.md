@@ -154,7 +154,7 @@ uv run --no-sync --env-file .env python worker.py
 | 现象 | 先检查什么 |
 | --- | --- |
 | 迁移成功但应用连不上数据库 | 核对两条命令使用的工作目录、`.env`、应用账号和数据库名。应用连接到独立业务库 |
-| 新版项目接口报 403 | 核对 `frontendOrigin`、Vite 代理和工作区请求头。参见 [localAccess.py](../localAccess.py) |
+| 新版项目接口报 403 | 核对 `frontendOrigin`、Vite 代理和工作区请求头。参见 [localAccess.py](../lingmeng/localAccess.py) |
 | 没有节点或音频波形空白 | 核对 3000 端口及实际插件目录。检查 `/api/nodes/get` 的启用状态，确认加载的是本次构建的插件 |
 | 资料已上传，搜索却找不到 | 在项目资料列表核对「已发布」版本和检索通道。处理期间可能仍在使用上一个版本 |
 | 生成任务未推进 | 确认 RabbitMQ、发布器和 Worker 都在运行，检查三者的配置及当前任务的审核状态 |

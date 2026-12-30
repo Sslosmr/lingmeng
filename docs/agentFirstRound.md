@@ -60,7 +60,7 @@ flowchart TD
 
 例如，首轮找到了竹筒的佩戴位置，之后连续两轮只返回相同片段，第三轮结束时才触发提示。新原文位置、同一片段中更多可见正文或新增的已核实要点都可视为进展。检索失败、降级、文档范围或资料版本变化会打断连续计数。更换检索词时可用 `searchKnowledge` 的 `question` 保持问题一致。省略时依赖检索词匹配，改写措辞可能使计数重新开始。
 
-实现入口包括[输入快照](../agentInputs.py)、[上下文装配](../agentContext.py)、[检索判断](../agentKnowledge.py)和[主图执行](../agentGraph.py)。
+实现入口包括[输入快照](../lingmeng/agent/agentInputs.py)、[上下文装配](../lingmeng/agent/agentContext.py)、[检索判断](../lingmeng/agent/agentKnowledge.py)和[主图执行](../lingmeng/agent/agentGraph.py)。
 
 ## B · 哪些约定可以跨会话生效
 
@@ -85,7 +85,7 @@ flowchart TD
 
 关闭项目记忆后，Agent 停止自动载入和调用记忆工具，用户仍能编辑正文。修改、归档或关闭记忆不会清除历史发言。旧摘要只说明当时的决定，当前约定以生效目录和本轮用户要求为准。
 
-正文位于 `<dataDirectory>/projectMemories/<projectId>/memory.md`。首次读取已有正文时，系统在同目录建立 `memoryIndex.json`，保存条目元数据、来源索引和归档。使用统计来自数据库中的成功工具记录。备份时应同时保留项目记忆目录、数据库和原始素材。实现见[记忆服务](../agentMemory.py)、[条目索引](../memoryIndex.py)和[项目记忆接口](../agentRoutes.py)。
+正文位于 `<dataDirectory>/projectMemories/<projectId>/memory.md`。首次读取已有正文时，系统在同目录建立 `memoryIndex.json`，保存条目元数据、来源索引和归档。使用统计来自数据库中的成功工具记录。备份时应同时保留项目记忆目录、数据库和原始素材。实现见[记忆服务](../lingmeng/agent/agentMemory.py)、[条目索引](../lingmeng/agent/memoryIndex.py)和[项目记忆接口](../lingmeng/agent/agentRoutes.py)。
 
 ## C · 何时看概览，何时直接精查
 
@@ -107,7 +107,7 @@ flowchart TD
 
 **画面何时释放。** 模型可以在正文中留下结论，也可以在继续调用工具时用 `visualNote` 记录观察。主图把文字和本次真正发送的图帧索引保存在同一条助手消息里，随后移出视觉输入。若模型只调用工具、没有留下文字，或回答被截断，本次响应不会触发释放。检查点保留来源、校验值、帧集和时间，不保存 Base64 图片。释放输入不会删除原素材和缓存。
 
-实现入口包括[工具参数](../agentSchemas.py)、[视频解码与帧缓存](../agentVideo.py)、[图像装配与观察记录](../agentImages.py)和[主图执行](../agentGraph.py)。
+实现入口包括[工具参数](../lingmeng/agent/agentSchemas.py)、[视频解码与帧缓存](../lingmeng/agent/agentVideo.py)、[图像装配与观察记录](../lingmeng/agent/agentImages.py)和[主图执行](../lingmeng/agent/agentGraph.py)。
 
 ## 第一轮验证结果与边界
 

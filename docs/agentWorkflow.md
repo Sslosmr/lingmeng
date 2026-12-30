@@ -8,19 +8,19 @@
 
 ![LangGraph 主图的决策循环、资料研究、分镜协作和人工确认](images/agentExecution.png)
 
-[查看矢量图](images/agentExecution.svg) · [打开主图代码](../agentGraph.py)
+[查看矢量图](images/agentExecution.svg) · [打开主图代码](../lingmeng/agent/agentGraph.py)
 
 ## 1. 准备本轮上下文
 
-[会话服务](../agentService.py) 为这次请求创建运行记录。会话 ID 关联多轮对话，运行 ID 标识其中一次任务。主图按需读取用户请求、画布选区、附件和历史消息。
+[会话服务](../lingmeng/agent/agentService.py) 为这次请求创建运行记录。会话 ID 关联多轮对话，运行 ID 标识其中一次任务。主图按需读取用户请求、画布选区、附件和历史消息。
 
 - **直接模式**进入模型与工具循环，适合查一条台词或读取一个节点。
-- **计划模式**先列出步骤，关键条件不足时可以先询问用户。任务进展通过 [计划状态](../agentPlanning.py) 返回界面。
+- **计划模式**先列出步骤，关键条件不足时可以先询问用户。任务进展通过 [计划状态](../lingmeng/agent/agentPlanning.py) 返回界面。
 - **自动模式**允许模型按任务复杂度决定是否建计划。选择「分镜创作团队」时启用计划模式。
 
-[上下文管理](../agentContext.py) 计算输入预算，历史过长时生成滚动摘要，再重新准备输入。摘要帮助延续当前对话。需要跨会话保留的项目约束由[项目记忆](../agentMemory.py)管理，写入需要用户明确要求。
+[上下文管理](../lingmeng/agent/agentContext.py) 计算输入预算，历史过长时生成滚动摘要，再重新准备输入。摘要帮助延续当前对话。需要跨会话保留的项目约束由[项目记忆](../lingmeng/agent/agentMemory.py)管理，写入需要用户明确要求。
 
-接入支持视觉输入的模型后，可以读取图片或按时间点[抽取视频帧](../agentVideo.py)。每轮最多预留 24 帧。音频附件目前只读取元数据，不能据此判断演员的情绪或台词内容。
+接入支持视觉输入的模型后，可以读取图片或按时间点[抽取视频帧](../lingmeng/agent/agentVideo.py)。每轮最多预留 24 帧。音频附件目前只读取元数据，不能据此判断演员的情绪或台词内容。
 
 ## 2. 先核对剧本里能看见的东西
 
@@ -32,7 +32,7 @@
 | 谁看向铜阀？ | `readKnowledge` | 补读[第 1.2.8 场](demo/sceneScript.md)前后文，沈昭宁顺着周景明的视线看过去 |
 | 能否直接切到铁风门？ | `researchKnowledge` | 联读剧本和场景设定。铁风门在二层巷道，人物此刻仍在地面 |
 
-[资料研究子图](../agentKnowledge.py) 将问题拆成可核对的要点，检查已交付片段覆盖了哪些细节。对缺项最多再补查一轮，可以扩读上下文，也可以改用更具体的关键词。交给模型的证据使用本轮短标记，最终引用保留检索记录、证据和原文位置。[Q57 的评测](ragEvaluation.md#一次引用错配)展示了这样处理的原因。
+[资料研究子图](../lingmeng/agent/agentKnowledge.py) 将问题拆成可核对的要点，检查已交付片段覆盖了哪些细节。对缺项最多再补查一轮，可以扩读上下文，也可以改用更具体的关键词。交给模型的证据使用本轮短标记，最终引用保留检索记录、证据和原文位置。[Q57 的评测](ragEvaluation.md#一次引用错配)展示了这样处理的原因。
 
 ## 3. 把独立场次交给编剧
 
@@ -46,7 +46,7 @@
 
 导演用 `materials` 传递草稿与约束，用 `knowledgeRefs` 附上已经查到的资料。假如第 05 镜把铜匙留在桌上，导演可以只退回这一镜，让编剧改为挂回胸口，再核对下一镜的动作起点。
 
-团队负责文字分镜，禁用媒体生成、等待生成和修改项目记忆。要从定稿继续生成媒体，可在普通对话中操作。角色规则与权限检查见 [agentTeams.py](../agentTeams.py) 和 [agentDelegation.py](../agentDelegation.py)。
+团队负责文字分镜，禁用媒体生成、等待生成和修改项目记忆。要从定稿继续生成媒体，可在普通对话中操作。角色规则与权限检查见 [agentTeams.py](../lingmeng/agent/agentTeams.py) 和 [agentDelegation.py](../lingmeng/agent/agentDelegation.py)。
 
 ## 4. 何时停下来，怎样恢复
 
@@ -62,4 +62,4 @@
 | 同一工具以相同参数连续三次返回同一错误 | 主图在下一次模型调用前暂停，保留错误供排查 |
 | API 重启 | 已接受或运行中的任务转为暂停，用户核对后手动继续 |
 
-恢复时要回答两个问题。[PostgreSQL 检查点](../app.py) 用会话 ID 作为 LangGraph 的 `thread_id`，记录执行到了哪里。[写入工具](../agentActions.py) 用运行 ID 和工具调用 ID 派生稳定的命令 ID，再通过[命令回执](architecture.md)判断某次写入是否已提交。已经提交的生成任务还会独立推进，恢复时可按原任务 ID 查询结果。
+恢复时要回答两个问题。[PostgreSQL 检查点](../lingmeng/app.py) 用会话 ID 作为 LangGraph 的 `thread_id`，记录执行到了哪里。[写入工具](../lingmeng/agent/agentActions.py) 用运行 ID 和工具调用 ID 派生稳定的命令 ID，再通过[命令回执](architecture.md)判断某次写入是否已提交。已经提交的生成任务还会独立推进，恢复时可按原任务 ID 查询结果。
